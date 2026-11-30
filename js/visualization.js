@@ -13,16 +13,6 @@
   let artifactData = [];
   let currentState = "USA";
   const container = document.getElementById("treemap-view");
-  const expandTreemapBtn = document.getElementById("expand-treemap");
-
-  if (expandTreemapBtn && container) {
-    expandTreemapBtn.addEventListener("click", () => {
-      const willOpen = container.hidden;
-      container.hidden = !willOpen;
-      expandTreemapBtn.setAttribute("aria-expanded", String(willOpen));
-      expandTreemapBtn.textContent = willOpen ? "Collapse topics treemap" : "Expand topics treemap";
-    });
-  }
 
   try {
     if (!app) throw new Error("The shared application state did not load.");
@@ -125,19 +115,9 @@ initVisualization();
 
     const treemapSection = document.querySelector("#treemap-section");
 
-    // Show the treemap section only when "Usage Percentage" is active AND a state is selected.
+    // Show the treemap only when "Usage Percentage" is active AND a state is selected.
     const hasSelection = state.selectedStates && state.selectedStates.length > 0;
-    const shouldShowSection = state.layer === "usage" && hasSelection;
-    if (treemapSection) {
-      if (treemapSection.hidden && shouldShowSection) {
-        if (container) container.hidden = true;
-        if (expandTreemapBtn) {
-          expandTreemapBtn.setAttribute("aria-expanded", "false");
-          expandTreemapBtn.textContent = "Expand topics treemap";
-        }
-      }
-      treemapSection.hidden = !shouldShowSection;
-    }
+    if (treemapSection) treemapSection.hidden = !(state.layer === "usage" && hasSelection);
 
     // Drive the treemap from the selected state; fall back to city-search, then USA.
     if (artifactData.length) {
