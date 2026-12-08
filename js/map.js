@@ -197,7 +197,7 @@
             .attr("tabindex", 0)
             .attr("role", "img")
             .attr("aria-label", d =>
-              `${d.name}, ${d.power.toLocaleString()} megawatts estimated IT power, record date ${d.date}`
+              `${d.name}, estimated IT power ${map.powerText(d.power)}, record date ${d.date}`
             )
             .style("cursor", "pointer")
             .on("pointerenter", (event, d) => {

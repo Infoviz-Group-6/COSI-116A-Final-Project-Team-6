@@ -68,12 +68,12 @@
       value: d => d.density_per_sq_mi,
       legendLabel: year => `People per sq mi of land (${year} Census est.)`,
       formatBreak: d3.format(",.0f"),
-      formatValue: d => `${d3.format(",.0f")(d.density_per_sq_mi)} people per sq mi`,
+      formatValue: d => `${map.formatSmall(d.density_per_sq_mi, d3.format(",.0f"))} people per sq mi`,
       tooltip: (d, year) =>
         `${d.state}\n` +
-        `${d3.format(",.1f")(d.density_per_sq_mi)} people per sq mi\n` +
-        `Population ${d.population.toLocaleString()} (${year} est.)\n` +
-        `Land area ${d3.format(",.0f")(d.land_sq_mi)} sq mi`,
+        `${map.formatSmall(d.density_per_sq_mi, d3.format(",.1f"))} people per sq mi\n` +
+        `Population ${map.formatSmall(d.population, v => v.toLocaleString())} (${year} est.)\n` +
+        `Land area ${map.formatSmall(d.land_sq_mi, d3.format(",.0f"))} sq mi`,
       parse: d => ({
         state: d.state,
         year: Number(d.year),
@@ -96,7 +96,7 @@
         ? `MWh of electricity per person (${year} est. from year-to-date)`
         : `MWh of electricity per person (${year}, EIA)`,
       formatBreak: d3.format(",.1f"),
-      formatValue: d => `${d3.format(",.1f")(d.mwh_per_person)} MWh per person`,
+      formatValue: d => `${map.formatSmall(d.mwh_per_person, d3.format(",.1f"))} MWh per person`,
       // Shown under the legend only for estimated years. The month comes from
       // the CSV's ytd_through column, so the note stays correct when the EIA
       // file is refreshed and the script rerun.
@@ -109,9 +109,9 @@
         : "",
       tooltip: (d, year) =>
         `${d.state}\n` +
-        `${d3.format(",.1f")(d.mwh_per_person)} MWh per person\n` +
-        `Retail sales ${d3.format(",.0f")(d.sales_mwh / 1e6)} million MWh (${year}${d.is_estimate ? " est." : ""})\n` +
-        `Population ${d.population.toLocaleString()} (${d.population_year} est.)` +
+        `${map.formatSmall(d.mwh_per_person, d3.format(",.1f"))} MWh per person\n` +
+        `Retail sales ${map.formatSmall(d.sales_mwh / 1e6, d3.format(",.0f"))} million MWh (${year}${d.is_estimate ? " est." : ""})\n` +
+        `Population ${map.formatSmall(d.population, v => v.toLocaleString())} (${d.population_year} est.)` +
         (d.is_estimate ? `\nEstimated from Jan–${d.ytd_through} sales` : ""),
       parse: d => ({
         state: d.state,
@@ -134,7 +134,7 @@
       value: d => d.poverty_rate,
       legendLabel: year => `Percent of people in poverty (${year} Census SAIPE)`,
       formatBreak: d => `${d3.format(".1f")(d)}%`,
-      formatValue: d => `${d3.format(".1f")(d.poverty_rate)}% in poverty`,
+      formatValue: d => `${map.formatSmall(d.poverty_rate, d3.format(".1f"))}% in poverty`,
       // SAIPE is released about a year after the fact, so later slider
       // years show the newest estimate and say so. `requestedYear` is the
       // slider year; `year` is the data year actually shown.
@@ -146,9 +146,9 @@
         : "",
       tooltip: (d, year) =>
         `${d.state}\n` +
-        `${d3.format(".1f")(d.poverty_rate)}% of people in poverty (${year})\n` +
+        `${map.formatSmall(d.poverty_rate, d3.format(".1f"))}% of people in poverty (${year})\n` +
         `90% confidence interval: ${d.rate_ci_low}–${d.rate_ci_high}%\n` +
-        `${d.people_in_poverty.toLocaleString()} people`,
+        `${map.formatSmall(d.people_in_poverty, v => v.toLocaleString())} people`,
       parse: d => ({
         state: d.state,
         year: Number(d.year),
@@ -170,10 +170,10 @@
       legendNote: () => "Percentages are averaged over usage data from April 2026 - May 2026.",
       note: "Percentages are averaged over usage data from April 2026 - May 2026.",
       formatBreak: d => `${d3.format(".2f")(d)}%`,
-      formatValue: d => `${d3.format(".2f")(d.usage_pct)}% of usage`,
+      formatValue: d => `${map.formatSmall(d.usage_pct, d3.format(".2f"))}% of usage`,
       tooltip: (d) =>
         `${d.state}\n` +
-        `${d3.format(".2f")(d.usage_pct)}% of nationwide Claude usage`,
+        `${map.formatSmall(d.usage_pct, d3.format(".2f"))}% of nationwide Claude usage`,
       parse: d => {
         const abbr = String(d.geo_id || "").replace(/^US-/, "");
         return {

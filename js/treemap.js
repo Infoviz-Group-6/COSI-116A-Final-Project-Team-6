@@ -60,7 +60,8 @@
       .attr("fill", "#111")
       .text(`${selectedState} — Artifact Breakdown`);
 
-    const format = v => d3.format(".1f")(v) + "%";
+    // Tiny shares show as "<0.1%" rather than a misleading "0.0%".
+    const format = v => window.Team6Map.formatSmall(v, d3.format(".1f")) + "%";
 
     // Create a shared floating tooltip div (reused across re-renders).
     let tooltip = document.getElementById("treemap-tooltip");

@@ -44,7 +44,7 @@
         render(
           `${d.name}\n` +
           `Owner: ${d.owner || "Not listed"}\n` +
-          `Estimated IT power: ${d.power.toLocaleString()} MW\n` +
+          `Estimated IT power: ${map.powerText(d.power, "\n")}\n` +
           `Record date: ${d.date}`
         );
       },

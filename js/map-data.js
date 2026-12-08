@@ -62,6 +62,25 @@
     return 22;
   };
 
+  // Formats a number for a tooltip, but never lets a positive value round
+  // down to a bare "0": it shows "less than" the smallest step the format
+  // can display instead. 0.03 with ".1f" -> "<0.1"; 0.4 with ",.0f" -> "<1".
+  // True zeros (and normal values) are formatted as usual.
+  map.formatSmall = (value, format) => {
+    const text = format(value);
+    if (!(value > 0) || /[1-9]/.test(text)) return text;
+    const decimals = (text.split(".")[1] || "").replace(/\D/g, "").length;
+    return `<${format(10 ** -decimals)}`;
+  };
+
+  // Text for a data center's IT power. Epoch records exactly 0 MW before any
+  // building is running, so say that instead of showing a bare 0.
+  // `separator` goes between "0 MW" and the note: "\n" in the tooltip puts
+  // the note on its own line; the default space suits the aria-label.
+  map.powerText = (power, separator = " ") => power === 0
+    ? `0 MW${separator}(not yet operating)`
+    : `${map.formatSmall(power, v => v.toLocaleString())} MW`;
+
   // Fill color for the same power bins, light to dark in one hue, so size
   // and color both show the bin. Zero-power facilities stay hollow (white).
   // Keep in sync with the legend swatches in styles/map-layout.css.
