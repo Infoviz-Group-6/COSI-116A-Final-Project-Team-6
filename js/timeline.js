@@ -10,6 +10,19 @@
   const MODEL_DISPLAY_START = new Date("2010-01-01T00:00:00Z");
   const formatDate = d3.timeFormat("%Y-%m-%d");
 
+  // Epoch names the lab behind each model, often several comma-separated
+  // ("Google,Google Research,Google Brain"). Google's labs (Google, Google
+  // Research, Google Brain, Google DeepMind) are drawn as one developer row.
+  // DeepMind before its April 2023 merger with Google Brain stays its own
+  // row, since it ran fairly independently until then.
+  const GOOGLE_GROUP = "Google (incl. Google DeepMind)";
+  function developerGroup(organization) {
+    const parts = organization.split(",").map(part => part.trim());
+    if (parts.some(part => /^Google(\s|$)/.test(part))) return GOOGLE_GROUP;
+    if (parts.includes("DeepMind")) return "DeepMind"; // incl. joint releases
+    return organization;
+  }
+
   // The clicked (selected) release. Kept here, outside renderModelLanes(),
   // so it survives the chart being rebuilt when switching between the
   // modern period and full history.
@@ -49,12 +62,18 @@
     try {
       const rows = await d3.csv("data/raw/epoch-notable-models.csv");
       const releases = rows
-        .map(row => ({
-          model: row.Model?.trim() || "Unnamed model",
-          organization: row.Organization?.trim() || "Unreported",
-          date: new Date(row["Publication date"]),
-          link: row.Link?.trim() || ""
-        }))
+        .map(row => {
+          // `lab` is Epoch's label as recorded; `organization` is the row
+          // the model is drawn in (Google's labs merged, see developerGroup).
+          const lab = row.Organization?.trim() || "Unreported";
+          return {
+            model: row.Model?.trim() || "Unnamed model",
+            lab,
+            organization: developerGroup(lab),
+            date: new Date(row["Publication date"]),
+            link: row.Link?.trim() || ""
+          };
+        })
         .filter(row => Number.isFinite(row.date.getTime()));
 
       if (!releases.length) {
@@ -81,7 +100,8 @@
       return;
     }
 
-    const margin = { top: 28, right: 24, bottom: 48, left: 150 };
+    // Left margin fits the longest row name, "Google (incl. Google DeepMind)".
+    const margin = { top: 28, right: 24, bottom: 48, left: 200 };
     const width = 1000;
     const rowHeight = 34;
     const height = margin.top + margin.bottom + organizations.length * rowHeight;
@@ -136,6 +156,8 @@
       tooltip.append("strong").attr("class", "dc-tooltip__title").text(row.model);
       tooltip.append("span").text(
         `\nDeveloper: ${row.organization}\n` +
+        // Show Epoch's own label when it differs from the merged row name.
+        (row.lab !== row.organization ? `Lab listed: ${row.lab}\n` : "") +
         `Release date: ${d3.timeFormat("%Y-%m-%d")(row.date)}`
       );
       tooltip.style("display", "block");
