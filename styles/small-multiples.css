@@ -74,23 +74,33 @@
 	stroke-width: 0.5;
 }
 
-/* Mini legend: four columns, one per color class, with the range as text */
+/* Mini legend: a 4-color bar, with the 3 cut values written under the
+   boundaries between colors (too narrow for a full range under each color,
+   which used to wrap). The color is set from JS as the CSS variable
+   --swatch, so one rule works for every layer's palette. */
 .small-multiple__legend {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	color: var(--muted);
-	font-size: var(--font-size-label);
-	text-align: center;
+	height: 10px;
 }
 
-/* The color bar above each label. The color is set from JS as the CSS
-   variable --swatch, so one rule works for every layer's palette. */
-.small-multiple__swatch::before {
-	content: "";
-	display: block;
-	height: 10px;
-	margin-bottom: 3px;
+.small-multiple__swatch {
 	background: var(--swatch);
+}
+
+.small-multiple__breaks {
+	position: relative;
+	height: 1.3em;
+	margin-top: 2px;
+	color: var(--muted);
+	font-size: var(--font-size-label);
+}
+
+.small-multiple__breaks span {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	white-space: nowrap;
 }
 
 .small-multiple__note {

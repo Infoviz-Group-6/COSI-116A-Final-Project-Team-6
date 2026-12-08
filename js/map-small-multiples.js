@@ -130,13 +130,17 @@
             .attr("class", "small-multiple-facility")
             .style("pointer-events", "none");
 
-          const legend = card.append("div").attr("class", "small-multiple__legend");
+          // Legend: a 4-color bar, then the 3 cut values under its boundaries.
+          const legend = card.append("div")
+            .attr("class", "small-multiple__legend")
+            .attr("role", "img");
+          const breaksRow = card.append("div").attr("class", "small-multiple__breaks");
           if (config.note) {
             card.append("p")
               .attr("class", "small-multiple__note")
               .text(config.note);
           }
-          return { key, config, card, yearLabel, paths, facilityLayer, projection, legend };
+          return { key, config, card, yearLabel, paths, facilityLayer, projection, legend, breaksRow };
           // render() later adds: rowsByState (that year's data) and yearText.
         });
       }
@@ -229,19 +233,28 @@
               return row ? layer.color(c.config.value(row)) : NO_DATA_FILL;
             });
 
-          // Legend: four swatches with the class ranges written under them.
-          // The swatch color is passed as a CSS variable (--swatch) and drawn
-          // by a ::before block in small-multiples.css.
+          // Legend: four color blocks (color passed as the CSS variable
+          // --swatch), with the three cut values placed under the boundaries
+          // between them at 25% / 50% / 75%. Full ranges with every value
+          // would wrap in this narrow space; they're kept in the bar's
+          // title / aria-label instead.
           const breaks = layer.color.quantiles().map(c.config.formatBreak);
-          const labels = [`< ${breaks[0]}`, `${breaks[0]}–${breaks[1]}`,
-            `${breaks[1]}–${breaks[2]}`, `> ${breaks[2]}`];
+          const ranges = [`< ${breaks[0]}`, `${breaks[0]}–${breaks[1]}`,
+            `${breaks[1]}–${breaks[2]}`, `> ${breaks[2]}`].join(", ");
           c.legend
+            .attr("title", ranges)
+            .attr("aria-label", `${c.config.title} color classes: ${ranges}`)
             .selectAll("span")
             .data(c.config.colors)
             .join("span")
             .attr("class", "small-multiple__swatch")
-            .style("--swatch", d => d)
-            .text((d, i) => labels[i]);
+            .style("--swatch", d => d);
+          c.breaksRow
+            .selectAll("span")
+            .data(breaks)
+            .join("span")
+            .style("left", (d, i) => `${(i + 1) * 25}%`)
+            .text(d => d);
         }));
       }
 
