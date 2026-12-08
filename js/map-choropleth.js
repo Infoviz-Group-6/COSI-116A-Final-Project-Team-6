@@ -11,7 +11,7 @@
 //   - js/visualization.js turns the layer buttons into `Team6App` state
 //     (`state.layer`), and js/map.js calls `choropleth.render(state)` on every
 //     state change.
-//   - Data comes from small preprocessed CSVs in data/, built by the Python
+//   - Data comes from small preprocessed CSVs in data/processed/, built by the Python
 //     scripts in scripts/ (build_population_density.py,
 //     build_electricity_per_capita.py, build_poverty_rate.py).
 //   - js/map-small-multiples.js reuses LAYERS, loadChoroplethLayer, and
@@ -63,7 +63,7 @@
     // estimates (2020–2025) divided by 2024 Gazetteer land area.
     population: {
       title: "Population density",
-      file: "data/state-population-density.csv",
+      file: "data/processed/state-population-density.csv",
       colors: ["#edf8e9", "#bae4b3", "#74c476", "#238b45"], // greens
       value: d => d.density_per_sq_mi,
       legendLabel: year => `People per sq mi of land (${year} Census est.)`,
@@ -88,7 +88,7 @@
     // Census population.
     electricity: {
       title: "Electricity use",
-      file: "data/state-electricity-per-capita.csv",
+      file: "data/processed/state-electricity-per-capita.csv",
       colors: ["#fffbd6", "#fde68a", "#facc15", "#a16207"], // yellows
       value: d => d.mwh_per_person,
       // The newest year is estimated from partial-year EIA sales.
@@ -129,7 +129,7 @@
     // (Small Area Income and Poverty Estimates), 2023–2024.
     poverty: {
       title: "Poverty rate",
-      file: "data/state-poverty-rate.csv",
+      file: "data/processed/state-poverty-rate.csv",
       colors: ["#fee5d9", "#fcae91", "#fb6a4a", "#cb181d"], // reds
       value: d => d.poverty_rate,
       legendLabel: year => `Percent of people in poverty (${year} Census SAIPE)`,
@@ -163,7 +163,7 @@
     // where value is averaged over the two reported months
     usage: {
       title: "Usage percentage",
-      file: "data/Anthropic-Usage-pct-aggregated.csv",
+      file: "data/processed/Anthropic-Usage-pct-aggregated.csv",
       colors: ["#f3e8ff", "#c084fc", "#9333ea", "#581c87"], // purples
       value: d => d.usage_pct,
       legendLabel: () => "Share of nationwide Claude usage (%)",

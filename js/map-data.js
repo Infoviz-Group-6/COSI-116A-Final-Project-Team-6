@@ -4,10 +4,10 @@
   const map = window.Team6Map = window.Team6Map || {};
 
   map.loadData = () => Promise.all([
-    d3.json("data/us-states.topojson"),
-    d3.csv("data/epoch-us-locations-expanded.csv"),
-    d3.csv("data/epoch-data-center-timelines.csv"),
-    d3.csv("data/epoch-us-still-unmatched.csv")
+    d3.json("data/raw/us-states.topojson"),
+    d3.csv("data/processed/epoch-us-locations-expanded.csv"),
+    d3.csv("data/raw/epoch-data-center-timelines.csv"),
+    d3.csv("data/processed/epoch-us-still-unmatched.csv")
   ]);
 
   map.normalizeName = name => String(name ?? "").trim().toLowerCase();

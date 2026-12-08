@@ -39,7 +39,7 @@
 
   async function loadModelReleases() {
     try {
-      const rows = await d3.csv("data/epoch-notable-models.csv");
+      const rows = await d3.csv("data/raw/epoch-notable-models.csv");
       const releases = rows
         .map(row => ({
           model: row.Model?.trim() || "Unnamed model",

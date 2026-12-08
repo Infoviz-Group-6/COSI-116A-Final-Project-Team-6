@@ -1,11 +1,11 @@
-"""Build data/state-population-density.csv from two U.S. Census source files.
+"""Build data/processed/state-population-density.csv from two U.S. Census source files.
 
-Inputs (both in data/):
+Inputs (both in data/raw/):
   sc-est2025-alldata6.csv      Vintage 2025 state population estimates by
                                sex, Hispanic origin, race, and age.
   2024_Gaz_state_national.txt  2024 Gazetteer (tab-separated) with land area.
 
-Output:
+Output (in data/processed/):
   state-population-density.csv  One row per state per year:
                                 state,fips,year,population,land_sq_mi,density_per_sq_mi
 
@@ -16,10 +16,11 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-DATA = Path("data")
-ESTIMATES = DATA / "sc-est2025-alldata6.csv"
-GAZETTEER = DATA / "2024_Gaz_state_national.txt"
-OUTPUT = DATA / "state-population-density.csv"
+RAW = Path("data/raw")              # downloaded source files
+PROCESSED = Path("data/processed")  # files built by these scripts
+ESTIMATES = RAW / "sc-est2025-alldata6.csv"
+GAZETTEER = RAW / "2024_Gaz_state_national.txt"
+OUTPUT = PROCESSED / "state-population-density.csv"
 YEARS = range(2020, 2026)
 
 

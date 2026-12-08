@@ -60,8 +60,7 @@ initVisualization();
 
   async function initVisualization() {
     try {
-      // Note: If your CSV is in a "data/" subfolder, change this to "data/Anthropic-State-Artifacts.csv"
-      artifactData = await d3.csv("data/Anthropic-State-Artifacts.csv");
+      artifactData = await d3.csv("data/processed/Anthropic-State-Artifacts.csv");
 
       // On load, honour any state already parsed from the search box.
       const initialAbbr = stateFromQuery(app.getState().searchQuery);

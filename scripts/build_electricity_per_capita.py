@@ -1,13 +1,13 @@
-"""Build data/state-electricity-per-capita.csv from U.S. EIA sales tables.
+"""Build data/processed/state-electricity-per-capita.csv from U.S. EIA sales tables.
 
-Inputs (all in data/):
+Inputs (in data/raw/ unless noted):
   eia-epa-table-2-08-2024.xlsx   Electric Power Annual 2024, Table 2.8:
                                  retail sales by state, 2024 and 2023.
   eia-epa-table-2-08-2025.xlsx   Electric Power Annual 2025, Table 2.8:
                                  retail sales by state, 2025 and 2024.
   eia-epm-table-5-04-b-ytd.xlsx  Electric Power Monthly, Table 5.4.B:
                                  year-to-date sales by state, this year and last.
-  state-population-density.csv   Census population per state and year
+  state-population-density.csv   (data/processed/) Census population per state and year
                                  (from scripts/build_population_density.py).
 
 Sources:
@@ -33,11 +33,12 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-DATA = Path("data")
-ANNUAL_FILES = [DATA / "eia-epa-table-2-08-2024.xlsx", DATA / "eia-epa-table-2-08-2025.xlsx"]
-YTD_FILE = DATA / "eia-epm-table-5-04-b-ytd.xlsx"
-POPULATION = DATA / "state-population-density.csv"
-OUTPUT = DATA / "state-electricity-per-capita.csv"
+RAW = Path("data/raw")              # downloaded source files
+PROCESSED = Path("data/processed")  # files built by these scripts
+ANNUAL_FILES = [RAW / "eia-epa-table-2-08-2024.xlsx", RAW / "eia-epa-table-2-08-2025.xlsx"]
+YTD_FILE = RAW / "eia-epm-table-5-04-b-ytd.xlsx"
+POPULATION = PROCESSED / "state-population-density.csv"
+OUTPUT = PROCESSED / "state-electricity-per-capita.csv"
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 

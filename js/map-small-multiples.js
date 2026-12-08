@@ -79,7 +79,7 @@
       // an SVG map of the states, and a four-swatch legend. Returns an array
       // of objects holding the d3 selections that render() updates later.
       async function build() {
-        const us = await d3.json("data/us-states.topojson");
+        const us = await d3.json("data/raw/us-states.topojson");
         const states = topojson.feature(us, us.objects.states);
         // Same projection type as the main map, fitted to the small size.
         const projection = d3.geoAlbersUsa()
