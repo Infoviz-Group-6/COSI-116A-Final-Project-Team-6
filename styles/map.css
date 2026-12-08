@@ -32,6 +32,18 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* Fanned-out stacks (js/map.js): a dot at the shared true location and a
+   thin leg out to each data center drawn around it. */
+.fan-leg {
+  stroke: #263348;
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.fan-hub {
+  fill: #263348;
+}
+
 /* Data-center legend: zero capacity */
 .capacity-circle--zero {
   width: 10px;
