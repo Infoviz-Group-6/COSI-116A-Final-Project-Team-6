@@ -8,6 +8,14 @@
   let modelReleases = [];
   let showFullHistory = false;
   const MODEL_DISPLAY_START = new Date("2010-01-01T00:00:00Z");
+  const formatDate = d3.timeFormat("%Y-%m-%d");
+
+  // The clicked (selected) release. Kept here, outside renderModelLanes(),
+  // so it survives the chart being rebuilt when switching between the
+  // modern period and full history.
+  let selectedRelease = null;
+  // Model names can repeat, so identify a release by name + developer + date.
+  const releaseKey = row => `${row.model}|${row.organization}|${formatDate(row.date)}`;
 
   app.views.timeline = {
     init() {
@@ -54,6 +62,7 @@
       }
 
       modelReleases = releases;
+      buildDeveloperPalette();
       renderModelLanes();
     } catch (error) {
       console.error("Could not load model-release data:", error);
@@ -84,9 +93,9 @@
       .domain(organizations)
       .range([margin.top, height - margin.bottom])
       .padding(0.35);
-    const color = d3.scaleOrdinal()
-      .domain(organizations)
-      .range(d3.schemeTableau10);
+    // Shared scale (see buildDeveloperPalette) so each developer keeps the
+    // same color in the modern view and in full history.
+    const color = developerColor;
 
     const visible = displayedReleases.filter(row => organizations.includes(row.organization));
     const svg = d3.select(modelReleaseView)
@@ -155,7 +164,7 @@
       .style("font-weight", "400")
       .style("fill", "var(--muted)")
       .text(showFullHistory
-        ? "1950–2026 · includes organizations with pre-2010 records and high-count labels"
+        ? "1950–2026 · top 8 developers since 2010 plus the 4 with the most pre-2010 releases"
         : "2010 onward · top 8 organization labels by record count");
 
     const xAxis = svg.append("g")
@@ -181,7 +190,7 @@
       .attr("r", 5)
       .attr("fill", row => color(row.organization))
       .attr("tabindex", 0)
-      .attr("role", "img")
+      .attr("role", "button") // toggles selection (aria-pressed)
       .attr("aria-label", row => `${row.model}, ${row.organization}, ${d3.timeFormat("%Y-%m-%d")(row.date)}`)
       .style("cursor", "pointer")
       .on("pointerenter", (event, row) => {
@@ -194,7 +203,65 @@
         showTooltip(row);
         focusTooltip(event.currentTarget);
       })
-      .on("blur", () => tooltip.style("display", "none"));
+      .on("blur", () => tooltip.style("display", "none"))
+      // Click / Enter / Space selects the release (again to deselect).
+      .on("click", (event, row) => toggleRelease(row))
+      .on("keydown", (event, row) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleRelease(row);
+        }
+      });
+
+    // Caption under the chart naming the selected release (filled below).
+    d3.select(modelReleaseView)
+      .append("p")
+      .attr("class", "release-selection")
+      .attr("aria-live", "polite");
+
+    applyReleaseSelection();
+  }
+
+  function toggleRelease(row) {
+    const isSame = selectedRelease && releaseKey(selectedRelease) === releaseKey(row);
+    selectedRelease = isSame ? null : row;
+    applyReleaseSelection();
+  }
+
+  // Highlights the selected release's dot (if it's drawn in this view) and
+  // fills the caption. Runs after every redraw, so the selection carries over
+  // between the modern period and full history.
+  function applyReleaseSelection() {
+    const key = selectedRelease ? releaseKey(selectedRelease) : null;
+    const marks = d3.select(modelReleaseView).selectAll(".model-release-marks circle");
+    marks
+      .classed("is-selected", row => releaseKey(row) === key)
+      .attr("aria-pressed", row => String(releaseKey(row) === key))
+      .attr("r", row => (releaseKey(row) === key ? 7 : 5))
+      .filter(".is-selected")
+      .raise();
+
+    const caption = d3.select(modelReleaseView).select(".release-selection");
+    if (caption.empty()) return;
+    if (!selectedRelease) {
+      caption.style("display", "none").text("");
+      return;
+    }
+
+    // Why the selected dot might be missing from the current view.
+    let note = "";
+    if (marks.filter(".is-selected").empty()) {
+      note = !showFullHistory && selectedRelease.date < MODEL_DISPLAY_START
+        ? " (not shown in this view: switch to full history)"
+        : " (developer not in the current lanes)";
+    }
+
+    caption.style("display", null).text("");
+    caption.append("strong").text("Selected: ");
+    caption.append("span").text(
+      `${selectedRelease.model} · ${selectedRelease.organization} · ` +
+      `${formatDate(selectedRelease.date)}${note}`
+    );
   }
 
   function styleAxis(axis) {
@@ -209,7 +276,12 @@
       .style("stroke", "var(--border)");
   }
 
-  function selectOrganizations(releases) {
+  // Picks the developer lanes for a view: the top 8 by record count for the
+  // modern view; for full history, those same 8 plus the 4 developers with
+  // the most pre-2010 releases. Lanes are then put in the fixed DEVELOPER order,
+  // so a developer sits in the same relative place in both views, and the
+  // selected release's developer is guaranteed a lane (unless ignoreSelection).
+  function selectOrganizations(releases, full = showFullHistory, ignoreSelection = false) {
     const ranked = rows => d3.rollups(
       rows,
       values => values.length,
@@ -219,23 +291,82 @@
       .map(([organization]) => organization);
 
     const rankedOverall = ranked(releases);
-    if (!showFullHistory) return rankedOverall.slice(0, 8);
+    let lanes;
+    if (!full) {
+      lanes = rankedOverall.slice(0, 8);
+    } else {
+      // Full history: the same top 8 developers as the modern view, plus the
+      // 4 with the most pre-2010 releases (up to 12 rows), so no developer
+      // disappears when switching views and the early decades aren't empty.
+      const modernTop = ranked(
+        releases.filter(row => row.date >= MODEL_DISPLAY_START)
+      ).slice(0, 8);
+      const earlyTop = ranked(
+        releases.filter(row => row.date < MODEL_DISPLAY_START)
+      ).slice(0, 4);
+      lanes = [...modernTop, ...earlyTop.filter(organization => !modernTop.includes(organization))];
+    }
 
-    const earlyOrganizations = ranked(
-      releases.filter(row => row.date < MODEL_DISPLAY_START)
-    );
-    const selected = [];
+    lanes = sortLanes(lanes);
+    if (ignoreSelection) return lanes;
+    // Sorted first, so the lane given up is the bottom one (an older-period
+    // developer), never one of the developers shared by both views.
+    return sortLanes(keepSelectedLane(lanes, releases));
+  }
 
-    const add = organization => {
-      if (!selected.includes(organization) && selected.length < 8) {
-        selected.push(organization);
-      }
+  // ---------------------------------------------------------------------------
+  // One fixed developer order and color for both views. Without this the
+  // colors were assigned from whichever 8 lanes were on screen, so switching
+  // to full history recolored and reordered the shared developers.
+  // ---------------------------------------------------------------------------
+  let developerOrder = [];
+  let developerColor = d3.scaleOrdinal().unknown("#bab0ac");
+  const UNREPORTED_COLOR = "#bab0ac"; // neutral gray for "Unreported"
+  // After Tableau 10's first 8 (used by the modern-view developers).
+  const EXTRA_COLORS = ["#9c755f", "#17becf", "#1f4e79", "#bcbd22"];
+
+  // Lanes in DEVELOPER order (unknown developers last, in their given order).
+  function sortLanes(lanes) {
+    const rank = organization => {
+      const index = developerOrder.indexOf(organization);
+      return index < 0 ? Infinity : index;
     };
+    return [...lanes].sort((a, b) => rank(a) - rank(b));
+  }
 
-    // Keep early records visible, then fill the remaining lanes by overall count.
-    earlyOrganizations.slice(0, 4).forEach(add);
-    rankedOverall.forEach(add);
-    return selected;
+  // Order = the modern view's default lanes, then the developers only full
+  // history adds (Unreported, AT&T, Stanford, IBM). Colors follow that order.
+  function buildDeveloperPalette() {
+    developerOrder = []; // rank order while computing the defaults
+    const modern = selectOrganizations(
+      modelReleases.filter(row => row.date >= MODEL_DISPLAY_START), false, true
+    );
+    const full = selectOrganizations(modelReleases, true, true);
+    developerOrder = [...modern, ...full.filter(organization => !modern.includes(organization))];
+
+    let extra = 0;
+    const colors = developerOrder.map((organization, i) => {
+      if (organization === "Unreported") return UNREPORTED_COLOR;
+      if (i < 8) return d3.schemeTableau10[i];
+      return EXTRA_COLORS[extra++ % EXTRA_COLORS.length];
+    });
+    developerColor = d3.scaleOrdinal()
+      .domain(developerOrder)
+      .range(colors)
+      .unknown(UNREPORTED_COLOR);
+  }
+
+  // The modern and full-history views pick different 8 lanes (e.g. Anthropic
+  // and Meta AI drop out of full history), which would hide a selected dot.
+  // If the selected release's developer has records in this view but no
+  // lane, it takes the place of the lowest-ranked lane.
+  function keepSelectedLane(lanes, releases) {
+    const organization = selectedRelease?.organization;
+    if (!organization || lanes.includes(organization)) return lanes;
+    if (!releases.some(row => row.organization === organization)) return lanes;
+    return lanes.length < 8
+      ? [...lanes, organization]
+      : [...lanes.slice(0, -1), organization];
   }
 
   function renderYear(state) {
