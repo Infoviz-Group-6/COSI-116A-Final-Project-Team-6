@@ -27,6 +27,11 @@
   text-align: left;
 }
 
+/* First line of every map tooltip: the state or data-center name */
+.dc-tooltip__title {
+  font-weight: var(--font-weight-bold);
+}
+
 /* Data-center legend: zero capacity */
 .capacity-circle--zero {
   width: 10px;

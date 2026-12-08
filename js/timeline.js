@@ -119,14 +119,17 @@
         .style("top", `${boundedTop}px`);
     }
 
+    // Model name in bold (same .dc-tooltip__title style as the map tooltips),
+    // details below. Built from DOM nodes so names are never parsed as HTML;
+    // line breaks come from `white-space: pre-line` on .dc-tooltip.
     function showTooltip(row) {
-      tooltip
-        .text(
-          `${row.model}\n` +
-          `Developer: ${row.organization}\n` +
-          `Release date: ${d3.timeFormat("%Y-%m-%d")(row.date)}`
-        )
-        .style("display", "block");
+      tooltip.text(""); // clear the previous content
+      tooltip.append("strong").attr("class", "dc-tooltip__title").text(row.model);
+      tooltip.append("span").text(
+        `\nDeveloper: ${row.organization}\n` +
+        `Release date: ${d3.timeFormat("%Y-%m-%d")(row.date)}`
+      );
+      tooltip.style("display", "block");
     }
 
     function moveTooltip(event) {

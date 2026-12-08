@@ -16,7 +16,7 @@
 
 .treemap-tooltip__label {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--font-weight-bold); /* bold title, like the other tooltips */
   line-height: 1.3;
 }
 
