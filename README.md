@@ -1,92 +1,70 @@
-Team 6 Group members: Grant Shubin, Kiya Gedamu, Charlize Villanueva, and Mashequr Khan
+# AI Development and Infrastructure
 
-This project is in progress, and will be completed by December 4th, 2026.
+**Team 6 · COSI 116A · Fall 2026**
 
+Charlize Villanueva, Grant Shubin, Kiya Gedamu, and Mashequr Khan
 
-# COSI 116A Final Project Template
+**Project webpage:** The Brandeis hosting address has not been added yet.
 
-This template will help you get started with your project. Please look through all these materials so you know how to organize your project.
+**Repository:** [Infoviz-Group-6/COSI-116A-Final-Project-Team-6](https://github.com/Infoviz-Group-6/COSI-116A-Final-Project-Team-6)
 
-## Hosting Your Project
+## About the project
 
-Your project is a static website: `index.html` plus the files it loads. At the end of the semester, if you would like your project hosted publicly, let the instructor know and we will upload it to a Brandeis COSI web address.
+This dashboard lets visitors explore major U.S. AI data centers alongside state-level context. It maps Epoch AI's listed facilities, sizes the circles by estimated IT power, and lets visitors search for a city, find the closest listed facility, and move through the facility timeline.
 
-## Setup
+The state controls show electricity use per person, population density, poverty, or Anthropic Claude usage. Selecting a state while Claude usage is active opens a treemap of its reported chat topics. The model-release timeline is a separate view that can be expanded below the map.
 
-**Under no circumstances should you be editing files via the GitHub user interface.** Do all your edits locally after cloning the repository.
+These datasets describe different things. State electricity sales are not measurements of data-center electricity use, and the map does not establish that data centers caused a change in a state measure. See the notes in the Data Analysis section of the page for the other limits.
 
-1. Clone this repository to your local machine. E.g., in your terminal / command prompt `CD` to where you want this the folder for this activity to be. Then run `git clone <YOUR_REPO_URL>`
+## Run the dashboard locally
 
-1. `CD` or open a terminal / command prompt window into the cloned folder.
+The site is static HTML, CSS, and JavaScript. D3 and TopoJSON are included in `lib/`; there is no package installation or build step.
 
-1. Start a simple python webserver. E.g., one of these commands:
-    * `python -m http.server 8000`
-    * `python3 -m http.server 8000`
-    * `py -m http.server 8000`
-    If you are using Python 2 you will need to use `python -m SimpleHTTPServer 8000` instead, but please switch to Python 3 as [Python 2 was sunset on 2020.01.01](https://www.python.org/doc/sunset-python-2/).
+1. Clone the repository and open a terminal in its folder.
+2. Start a local server:
 
-1. Wait for the output: `Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/)`
+   ```powershell
+   py -m http.server 8000
+   ```
 
-1. Now open your web browser (Firefox or Chrome) and navigate to the URL: http://localhost:8000
+   If `py` is unavailable, use `python -m http.server 8000`.
 
-## Root Files
-* `README.md` is this explanatory file for the repo.
+3. Open [http://localhost:8000](http://localhost:8000) in a browser.
+4. Stop the server with `Ctrl+C` in the terminal.
 
-* `index.html` contains the main website content. It includes comments surrounded by `<!--` and `-->` to help guide you through making your edits.
+## Use the dashboard
 
-* `style.css` contains the CSS.
+- Search for a city and choose a suggestion to zoom the map and identify the nearest listed data center.
+- Use the map controls to zoom, inspect tooltips, or select a state.
+- Choose a state-context layer to color the map. The data-center circles remain visible.
+- Move the year slider to view data-center records through the selected year.
+- With **Usage Percentage** selected, click a state to see its Claude topic treemap.
+- Expand **Model releases** to see the developer timeline. The full-history control includes older releases; this timeline is separate from the data-center year slider.
 
-* `LICENCE` is your source code license.
+## Data and supplemental scripts
 
-## Folders
-Each folder has an explanatory `README.md` file
+The dashboard uses files in `data/raw/` and `data/processed/`. The raw files are source data; processed files include the state measures, facility coordinates, and Claude-use tables used by the page. [data/README.md](data/README.md) lists the files, sources, and how each processed file was made.
 
-* `data` is where you will put your data files.
+The scripts in `scripts/` rebuild several processed files. Run them from the repository root with Python 3:
 
-* `favicons` contains the favicons for the course projects. You shouldn't change anything here.
+```powershell
+py scripts/build_population_density.py
+py scripts/build_electricity_per_capita.py
+py scripts/build_poverty_rate.py
+py scripts/geocode_epoch.py
+py scripts/merge_epoch_locations.py
+```
 
-* `files` will contain your slides (PDF) and video (MP4).
+Build population density before electricity and poverty, since those scripts use its state names and population values. The geocoding script queries the U.S. Census Geocoder. Some source files needed to reproduce every output are not in the repository; `data/README.md` identifies them, including the large Census population file and the GeoJSON used by the location-merge script. The Claude tables were prepared from the raw Anthropic CSV without a rebuild script.
 
-* `images` will contain your screenshots, diagrams, and photos.
+## Repository layout
 
-* `js` will contain all JavaScript files you write.
-
-  * `visualization.js` is the main code that builds all your visualizations. Each visualization should be built following the [Reusable Chart model](https://bost.ocks.org/mike/chart/)
-  
-* `lib` will contain any JavaScript library you use. It currently includes D3.
-
-## Workflow
-
-As you work with your team, you may have issues merging your changes. We recommend you pick one member of the team to be the project manager and deal with merging any pull requests.
-
-Instead of all working directly out of the main branch, you can try adopting a Git branching model for development. See, e.g., [this article by Vincent Driessen](https://nvie.com/posts/a-successful-git-branching-model/).
-
-## Team 6 dashboard structure
-
-The project page now provides stable containers and a small shared state store so feature branches can be developed separately:
-
-* `js/visualization.js` starts the dashboard and connects shared controls.
-* `js/app-state.js` stores the selected contextual layer, year, states, facility, and search query.
-* `js/map.js` owns the map container (`#map-view`).
-* `js/timeline.js` owns the time controls and expandable timeline (`#timeline-view`).
-* `js/details.js` owns the treemap, pie chart, and scatterplot containers.
-
-Views should call `Team6App.setState(...)` when a user action changes a shared selection. Other views can subscribe with `Team6App.subscribe(...)` or listen for the `team6:statechange` browser event.
-
-Create feature branches using the convention `name/feature-name`, update them from `origin/main`, and open a pull request instead of pushing implementation work directly to `main`.
-
-
-## Grading
-
-Make sure to check these aspects of your work, which are important for every submission:
-
-* Coding was done properly:
-    * Your code was regularly committed and not edited via the GitHub user interface online.
-    * You have clear, commented, and validated code.
-    * Your web page loads properly and looks as expected in the latest Firefox and Chrome browsers.
-    * Any code from other sources (modified or copied straight) is acknowledged.
-
-* Your visualization works as required:
-    * Styles are consistent across views.
-    * None of the visualizations change size or move on the screen as you interact with them.
+- `index.html` — project page, interactive dashboard, and writeup
+- `style.css`, `styles/` — page and dashboard styles
+- `js/` — map, search, timelines, shared state, and chart code
+- `data/raw/`, `data/processed/` — source and prepared data
+- `scripts/` — data-preparation code
+- `lib/` — locally included D3 and TopoJSON libraries
+- `references/` — course template and sample visualization
+- `images/`, `files/` — image and project-media folders
 
