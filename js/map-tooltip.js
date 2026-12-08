@@ -27,19 +27,29 @@
         .style("top", `${boundedTop}px`);
     }
 
+    // Shows multi-line tooltip text with the first line (the state or
+    // data-center name) in bold. Built from DOM nodes rather than innerHTML,
+    // so names containing < or & are shown as text, never parsed as markup.
+    // Line breaks come from `white-space: pre-line` on .dc-tooltip.
+    function render(text) {
+      const [title, ...rest] = String(text).split("\n");
+      tooltip.text(""); // clear the previous content
+      tooltip.append("strong").attr("class", "dc-tooltip__title").text(title);
+      if (rest.length) tooltip.append("span").text(`\n${rest.join("\n")}`);
+      tooltip.style("display", "block");
+    }
+
     return {
       show(d) {
-        tooltip
-          .text(
-            `${d.name}\n` +
-            `Owner: ${d.owner || "Not listed"}\n` +
-            `Estimated IT power: ${d.power.toLocaleString()} MW\n` +
-            `Record date: ${d.date}`
-          )
-          .style("display", "block");
+        render(
+          `${d.name}\n` +
+          `Owner: ${d.owner || "Not listed"}\n` +
+          `Estimated IT power: ${map.powerText(d.power, "\n")}\n` +
+          `Record date: ${d.date}`
+        );
       },
       showText(text) {
-        tooltip.text(text).style("display", "block");
+        render(text);
       },
       move(event) {
         const [x, y] = d3.pointer(event, container.node());

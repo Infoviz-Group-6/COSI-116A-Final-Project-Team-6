@@ -6,10 +6,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-DATA = Path("data")
+RAW = Path("data/raw")              # downloaded source files
+PROCESSED = Path("data/processed")  # files built by these scripts
 
 # Read the original Epoch AI dataset.
-with open(DATA / "epoch-data-centers.csv", encoding="utf-8-sig") as f:
+with open(RAW / "epoch-data-centers.csv", encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))
 
 # Only keep data centers in the United States.
@@ -93,7 +94,7 @@ for i, center in enumerate(us_centers, 1):
     time.sleep(0.25)
 
 # Save matched facilities.
-with open(DATA / "epoch-us-geocoded.csv", "w", newline="") as f:
+with open(PROCESSED / "epoch-us-geocoded.csv", "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=[
         "name", "owner", "address", "latitude",
         "longitude", "current_power_mw"
@@ -102,7 +103,7 @@ with open(DATA / "epoch-us-geocoded.csv", "w", newline="") as f:
     writer.writerows(success)
 
 # Save failed matches for manual review.
-with open(DATA / "epoch-us-unmatched.csv", "w", newline="") as f:
+with open(PROCESSED / "epoch-us-unmatched.csv", "w", newline="") as f:
     writer = csv.DictWriter(f, fieldnames=["name", "address"])
     writer.writeheader()
     writer.writerows(unmatched)
@@ -111,5 +112,5 @@ print("\n--- RESULTS ---")
 print("US centers:", len(us_centers))
 print("Successfully geocoded:", len(success))
 print("Unmatched:", len(unmatched))
-print("Saved to data/epoch-us-geocoded.csv")
-print("Saved unmatched addresses to data/epoch-us-unmatched.csv")
+print("Saved to data/processed/epoch-us-geocoded.csv")
+print("Saved unmatched addresses to data/processed/epoch-us-unmatched.csv")

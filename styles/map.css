@@ -27,6 +27,23 @@
   text-align: left;
 }
 
+/* First line of every map tooltip: the state or data-center name */
+.dc-tooltip__title {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Fanned-out stacks (js/map.js): a dot at the shared true location and a
+   thin leg out to each data center drawn around it. */
+.fan-leg {
+  stroke: #263348;
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.fan-hub {
+  fill: #263348;
+}
+
 /* Data-center legend: zero capacity */
 .capacity-circle--zero {
   width: 10px;
@@ -82,9 +99,12 @@ svg .state-layer path.is-selected,
   stroke-linecap: round;
 }
 
-.search-distance-label {
+/* Distance label on the search line: red text with a white outline, placed
+   beside the line by js/map-search.js so the line never crosses it. Sizes are
+   in screen pixels because the group is counter-scaled against the zoom. */
+.search-distance-label__text {
   fill: #d1495b;
-  font-size: var(--font-size-control);
+  font-size: 14px;
   font-weight: var(--font-weight-bold);
   paint-order: stroke;
   stroke: #ffffff;

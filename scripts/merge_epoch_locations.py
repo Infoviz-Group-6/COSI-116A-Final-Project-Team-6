@@ -5,7 +5,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-DATA = Path("data")
+RAW = Path("data/raw")              # downloaded source files
+PROCESSED = Path("data/processed")  # files built by these scripts
 
 
 def read_csv(path):
@@ -40,7 +41,7 @@ def coordinates(feature):
     return lat, lon
 
 
-epoch = read_csv(DATA / "epoch-data-centers.csv")
+epoch = read_csv(RAW / "epoch-data-centers.csv")
 us_centers = [
     row for row in epoch
     if row["Country"].strip() == "United States"
@@ -48,10 +49,10 @@ us_centers = [
 
 existing = {
     name_key(row["name"]): row
-    for row in read_csv(DATA / "epoch-us-geocoded.csv")
+    for row in read_csv(PROCESSED / "epoch-us-geocoded.csv")
 }
 
-with (DATA / "research/nrg-data-centers.geojson").open() as f:
+with (RAW / "research/nrg-data-centers.geojson").open() as f:
     features = json.load(f)["features"]
 
 nrg_by_name = defaultdict(list)
@@ -139,14 +140,14 @@ fields = [
     "coordinate_source_url"
 ]
 
-with (DATA / "epoch-us-locations-expanded.csv").open(
+with (PROCESSED / "epoch-us-locations-expanded.csv").open(
     "w", newline="", encoding="utf-8"
 ) as f:
     writer = csv.DictWriter(f, fieldnames=fields)
     writer.writeheader()
     writer.writerows(output)
 
-with (DATA / "epoch-us-still-unmatched.csv").open(
+with (PROCESSED / "epoch-us-still-unmatched.csv").open(
     "w", newline="", encoding="utf-8"
 ) as f:
     writer = csv.DictWriter(

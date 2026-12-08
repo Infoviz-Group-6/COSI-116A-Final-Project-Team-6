@@ -16,7 +16,7 @@
 
 .treemap-tooltip__label {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: var(--font-weight-bold); /* bold title, like the other tooltips */
   line-height: 1.3;
 }
 
@@ -30,6 +30,9 @@
 /* Treemap section */
 .treemap-section {
   margin-top: 0;
+  /* Leave a little space above the heading when js/visualization.js
+     scrolls here after a state is clicked in "Usage Percentage". */
+  scroll-margin-top: 16px;
 }
 
 .treemap-canvas {

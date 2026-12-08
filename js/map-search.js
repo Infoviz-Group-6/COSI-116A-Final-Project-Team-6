@@ -65,15 +65,50 @@
             y: (cityPoint[1] + center.position[1]) / 2
           };
 
-          searchLayer
-            .append("text")
+          // Distance label, pushed off the line so the line never crosses it.
+          // The group sits at the midpoint and is counter-scaled by 1/k, so
+          // the text size and offset stay the same on screen at every zoom
+          // (js/map-zoom.js updates the transform).
+          const k = zoom.getScale();
+          const label = searchLayer
+            .append("g")
             .datum(midpoint)
             .attr("class", "search-distance-label")
-            .attr("x", midpoint.x)
-            .attr("y", midpoint.y - 8 / zoom.getScale())
-            .style("font-size", `${14 / zoom.getScale()}px`)
+            .attr("transform", `translate(${midpoint.x},${midpoint.y}) scale(${1 / k})`);
+
+          const text = label.append("text")
+            .attr("class", "search-distance-label__text")
             .attr("text-anchor", "middle")
+            .attr("dominant-baseline", "central")
             .text(`${Math.round(miles).toLocaleString()} mi`);
+
+          // Measure the text (plus its 4px white outline). getBBox is 0 while
+          // the map is hidden (Claude view), so fall back to an estimate.
+          const box = text.node().getBBox();
+          const halo = 4;
+          const textWidth = (box.width || text.text().length * 8) + halo;
+          const textHeight = (box.height || 16) + halo;
+
+          // Unit normal to the line, flipped to point upward (screen y grows
+          // down), so the label sits above/beside the line rather than below.
+          const dx = center.position[0] - cityPoint[0];
+          const dy = center.position[1] - cityPoint[1];
+          const length = Math.hypot(dx, dy) || 1;
+          let nx = -dy / length;
+          let ny = dx / length;
+          if (ny > 0 || (ny === 0 && nx < 0)) {
+            nx = -nx;
+            ny = -ny;
+          }
+
+          // Smallest push along the normal that keeps the text's box off the
+          // line: half the box's extent across the line, plus a small gap.
+          // Flat line -> just above it; steep line -> beside it.
+          const gap = 6;
+          const offset = Math.abs(nx) * textWidth / 2 + Math.abs(ny) * textHeight / 2 + gap;
+          text
+            .attr("x", nx * offset)
+            .attr("y", ny * offset);
         }
       }
 

@@ -1,10 +1,10 @@
-"""Build data/state-poverty-rate.csv from U.S. Census SAIPE files.
+"""Build data/processed/state-poverty-rate.csv from U.S. Census SAIPE files.
 
-Inputs (in data/):
+Inputs (in data/raw/ unless noted):
   census-saipe-est{YY}all.txt   Small Area Income and Poverty Estimates (SAIPE),
                                 state and county file for each year, from
                                 https://www2.census.gov/programs-surveys/saipe/datasets/20YY/20YY-state-and-county/estYYall.txt
-  state-population-density.csv  Used only for the state names and FIPS codes
+  state-population-density.csv  (data/processed/) Used only for the state names and FIPS codes
                                 (from scripts/build_population_density.py).
 
 The SAIPE file is whitespace-separated. State rows have county FIPS 0.
@@ -23,9 +23,10 @@ import csv
 import re
 from pathlib import Path
 
-DATA = Path("data")
-POPULATION = DATA / "state-population-density.csv"
-OUTPUT = DATA / "state-poverty-rate.csv"
+RAW = Path("data/raw")              # downloaded source files
+PROCESSED = Path("data/processed")  # files built by these scripts
+POPULATION = PROCESSED / "state-population-density.csv"
+OUTPUT = PROCESSED / "state-poverty-rate.csv"
 
 
 def main():
@@ -36,10 +37,10 @@ def main():
         names = {r["fips"]: r["state"] for r in csv.DictReader(f)}
 
     rows = []
-    # Every SAIPE file in data/ is included automatically, so adding a new
+    # Every SAIPE file in data/raw/ is included automatically, so adding a new
     # year is just: download estYYall.txt, save as census-saipe-estYYall.txt,
     # and rerun this script. The year comes from the file name ("est24" -> 2024).
-    for path in sorted(DATA.glob("census-saipe-est*all.txt")):
+    for path in sorted(RAW.glob("census-saipe-est*all.txt")):
         year = 2000 + int(re.search(r"est(\d{2})all", path.name).group(1))
         found = set()
         with path.open(encoding="latin-1") as f:

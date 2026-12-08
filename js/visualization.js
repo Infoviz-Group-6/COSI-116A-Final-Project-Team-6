@@ -12,6 +12,11 @@
 
   let artifactData = [];
   let currentState = "USA";
+  // Previous layer and selected state, to tell when a new state was clicked
+  // while "Usage Percentage" was already on (see the scroll at the end of
+  // renderInterfaceState).
+  let lastLayer = null;
+  let lastSelected = null;
   const container = document.getElementById("treemap-view");
 
   try {
@@ -60,8 +65,7 @@ initVisualization();
 
   async function initVisualization() {
     try {
-      // Note: If your CSV is in a "data/" subfolder, change this to "data/Anthropic-State-Artifacts.csv"
-      artifactData = await d3.csv("data/Anthropic-State-Artifacts.csv");
+      artifactData = await d3.csv("data/processed/Anthropic-State-Artifacts.csv");
 
       // On load, honour any state already parsed from the search box.
       const initialAbbr = stateFromQuery(app.getState().searchQuery);
@@ -140,6 +144,23 @@ initVisualization();
     mapSummary.textContent = state.layer
       ? `${layerNames[state.layer]} state colors with data-center capacity circles.`
       : "Neutral state view with data-center capacity circles.";
+
+    // Clicking a state in "Usage Percentage" reveals its topic treemap below
+    // the map; scroll down to it so the user sees it. Only for a newly
+    // selected state while the layer was already on (not when switching
+    // layers, deselecting, Reset, or moving the year slider).
+    const selected = state.selectedStates?.[0] || null;
+    const clickedNewState = state.layer === "usage" && lastLayer === "usage"
+      && selected && selected !== lastSelected;
+    lastLayer = state.layer;
+    lastSelected = selected;
+    if (clickedNewState && treemapSection && !treemapSection.hidden) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Wait a frame so the just-unhidden section has its size before scrolling.
+      requestAnimationFrame(() =>
+        treemapSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" })
+      );
+    }
   }
 })();
 

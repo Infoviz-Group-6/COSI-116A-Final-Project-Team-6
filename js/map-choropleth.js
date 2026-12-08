@@ -11,7 +11,7 @@
 //   - js/visualization.js turns the layer buttons into `Team6App` state
 //     (`state.layer`), and js/map.js calls `choropleth.render(state)` on every
 //     state change.
-//   - Data comes from small preprocessed CSVs in data/, built by the Python
+//   - Data comes from small preprocessed CSVs in data/processed/, built by the Python
 //     scripts in scripts/ (build_population_density.py,
 //     build_electricity_per_capita.py, build_poverty_rate.py).
 //   - js/map-small-multiples.js reuses LAYERS, loadChoroplethLayer, and
@@ -63,17 +63,17 @@
     // estimates (2020–2025) divided by 2024 Gazetteer land area.
     population: {
       title: "Population density",
-      file: "data/state-population-density.csv",
+      file: "data/processed/state-population-density.csv",
       colors: ["#edf8e9", "#bae4b3", "#74c476", "#238b45"], // greens
       value: d => d.density_per_sq_mi,
       legendLabel: year => `People per sq mi of land (${year} Census est.)`,
       formatBreak: d3.format(",.0f"),
-      formatValue: d => `${d3.format(",.0f")(d.density_per_sq_mi)} people per sq mi`,
+      formatValue: d => `${map.formatSmall(d.density_per_sq_mi, d3.format(",.0f"))} people per sq mi`,
       tooltip: (d, year) =>
         `${d.state}\n` +
-        `${d3.format(",.1f")(d.density_per_sq_mi)} people per sq mi\n` +
-        `Population ${d.population.toLocaleString()} (${year} est.)\n` +
-        `Land area ${d3.format(",.0f")(d.land_sq_mi)} sq mi`,
+        `${map.formatSmall(d.density_per_sq_mi, d3.format(",.1f"))} people per sq mi\n` +
+        `Population ${map.formatSmall(d.population, v => v.toLocaleString())} (${year} est.)\n` +
+        `Land area ${map.formatSmall(d.land_sq_mi, d3.format(",.0f"))} sq mi`,
       parse: d => ({
         state: d.state,
         year: Number(d.year),
@@ -88,7 +88,7 @@
     // Census population.
     electricity: {
       title: "Electricity use",
-      file: "data/state-electricity-per-capita.csv",
+      file: "data/processed/state-electricity-per-capita.csv",
       colors: ["#fffbd6", "#fde68a", "#facc15", "#a16207"], // yellows
       value: d => d.mwh_per_person,
       // The newest year is estimated from partial-year EIA sales.
@@ -96,7 +96,7 @@
         ? `MWh of electricity per person (${year} est. from year-to-date)`
         : `MWh of electricity per person (${year}, EIA)`,
       formatBreak: d3.format(",.1f"),
-      formatValue: d => `${d3.format(",.1f")(d.mwh_per_person)} MWh per person`,
+      formatValue: d => `${map.formatSmall(d.mwh_per_person, d3.format(",.1f"))} MWh per person`,
       // Shown under the legend only for estimated years. The month comes from
       // the CSV's ytd_through column, so the note stays correct when the EIA
       // file is refreshed and the script rerun.
@@ -109,9 +109,9 @@
         : "",
       tooltip: (d, year) =>
         `${d.state}\n` +
-        `${d3.format(",.1f")(d.mwh_per_person)} MWh per person\n` +
-        `Retail sales ${d3.format(",.0f")(d.sales_mwh / 1e6)} million MWh (${year}${d.is_estimate ? " est." : ""})\n` +
-        `Population ${d.population.toLocaleString()} (${d.population_year} est.)` +
+        `${map.formatSmall(d.mwh_per_person, d3.format(",.1f"))} MWh per person\n` +
+        `Retail sales ${map.formatSmall(d.sales_mwh / 1e6, d3.format(",.0f"))} million MWh (${year}${d.is_estimate ? " est." : ""})\n` +
+        `Population ${map.formatSmall(d.population, v => v.toLocaleString())} (${d.population_year} est.)` +
         (d.is_estimate ? `\nEstimated from Jan–${d.ytd_through} sales` : ""),
       parse: d => ({
         state: d.state,
@@ -129,12 +129,12 @@
     // (Small Area Income and Poverty Estimates), 2023–2024.
     poverty: {
       title: "Poverty rate",
-      file: "data/state-poverty-rate.csv",
+      file: "data/processed/state-poverty-rate.csv",
       colors: ["#fee5d9", "#fcae91", "#fb6a4a", "#cb181d"], // reds
       value: d => d.poverty_rate,
       legendLabel: year => `Percent of people in poverty (${year} Census SAIPE)`,
       formatBreak: d => `${d3.format(".1f")(d)}%`,
-      formatValue: d => `${d3.format(".1f")(d.poverty_rate)}% in poverty`,
+      formatValue: d => `${map.formatSmall(d.poverty_rate, d3.format(".1f"))}% in poverty`,
       // SAIPE is released about a year after the fact, so later slider
       // years show the newest estimate and say so. `requestedYear` is the
       // slider year; `year` is the data year actually shown.
@@ -146,9 +146,9 @@
         : "",
       tooltip: (d, year) =>
         `${d.state}\n` +
-        `${d3.format(".1f")(d.poverty_rate)}% of people in poverty (${year})\n` +
+        `${map.formatSmall(d.poverty_rate, d3.format(".1f"))}% of people in poverty (${year})\n` +
         `90% confidence interval: ${d.rate_ci_low}–${d.rate_ci_high}%\n` +
-        `${d.people_in_poverty.toLocaleString()} people`,
+        `${map.formatSmall(d.people_in_poverty, v => v.toLocaleString())} people`,
       parse: d => ({
         state: d.state,
         year: Number(d.year),
@@ -163,17 +163,17 @@
     // where value is averaged over the two reported months
     usage: {
       title: "Usage percentage",
-      file: "data/Anthropic-Usage-pct-aggregated.csv",
+      file: "data/processed/Anthropic-Usage-pct-aggregated.csv",
       colors: ["#f3e8ff", "#c084fc", "#9333ea", "#581c87"], // purples
       value: d => d.usage_pct,
       legendLabel: () => "Share of nationwide Claude usage (%)",
       legendNote: () => "Percentages are averaged over usage data from April 2026 - May 2026.",
       note: "Percentages are averaged over usage data from April 2026 - May 2026.",
       formatBreak: d => `${d3.format(".2f")(d)}%`,
-      formatValue: d => `${d3.format(".2f")(d.usage_pct)}% of usage`,
+      formatValue: d => `${map.formatSmall(d.usage_pct, d3.format(".2f"))}% of usage`,
       tooltip: (d) =>
         `${d.state}\n` +
-        `${d3.format(".2f")(d.usage_pct)}% of nationwide Claude usage`,
+        `${map.formatSmall(d.usage_pct, d3.format(".2f"))}% of nationwide Claude usage`,
       parse: d => {
         const abbr = String(d.geo_id || "").replace(/^US-/, "");
         return {

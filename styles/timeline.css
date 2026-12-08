@@ -148,9 +148,33 @@
 	cursor: pointer;
 }
 
-.model-release-marks circle:focus {
+/* Clicked release (js/timeline.js): same dark ring as focus, but it stays
+   when the chart is redrawn for full history / modern period. */
+.model-release-marks circle.is-selected {
 	stroke: var(--ink);
 	stroke-width: 3;
+}
+
+/* "Selected: model · developer · date" caption under the lanes */
+.release-selection {
+	margin: 6px 0 0;
+	color: var(--ink);
+	font-size: var(--font-size-note);
+	text-align: left;
+}
+
+.release-selection strong {
+	font-weight: var(--font-weight-bold);
+}
+
+/* Focus ring only for keyboard focus (Tab). With plain :focus, a mouse
+   click left the ring on a dot even after clicking it again to deselect. */
+.model-release-marks circle:focus {
 	outline: none;
+}
+
+.model-release-marks circle:focus-visible {
+	stroke: var(--ink);
+	stroke-width: 3;
 }
 
