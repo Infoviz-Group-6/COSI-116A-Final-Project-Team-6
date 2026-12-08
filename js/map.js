@@ -66,12 +66,20 @@
           width,
           height,
           onZoom: k => scaleBar.update(k),
-          // Reset button also clears the clicked state/facility selection.
+          // Reset button also clears the clicked state/facility selection and
+          // the city search (js/city-search.js then empties the search box).
           onReset: () => {
             zoomedState = null;
-            const { selectedStates, selectedFacility } = app.getState();
-            if (selectedStates.length || selectedFacility) {
-              app.setState({ selectedStates: [], selectedFacility: null });
+            const {
+              selectedStates, selectedFacility, searchQuery, searchLocation
+            } = app.getState();
+            if (selectedStates.length || selectedFacility || searchQuery || searchLocation) {
+              app.setState({
+                selectedStates: [],
+                selectedFacility: null,
+                searchQuery: "",
+                searchLocation: null
+              });
             }
           }
         });

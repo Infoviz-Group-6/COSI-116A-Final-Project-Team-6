@@ -82,9 +82,12 @@ svg .state-layer path.is-selected,
   stroke-linecap: round;
 }
 
-.search-distance-label {
+/* Distance label on the search line: red text with a white outline, placed
+   beside the line by js/map-search.js so the line never crosses it. Sizes are
+   in screen pixels because the group is counter-scaled against the zoom. */
+.search-distance-label__text {
   fill: #d1495b;
-  font-size: var(--font-size-control);
+  font-size: 14px;
   font-weight: var(--font-weight-bold);
   paint-order: stroke;
   stroke: #ffffff;

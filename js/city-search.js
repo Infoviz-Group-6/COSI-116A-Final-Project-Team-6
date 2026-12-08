@@ -55,34 +55,72 @@
     );
   }
 
-  // As-you-type city suggestions from Photon (OpenStreetMap data, built for autocomplete).
-  // Nominatim's usage policy forbids autocomplete, so it is only used on submit.
+  // As-you-type city suggestions from Open-Meteo geocoding (GeoNames data,
+  // free, no key). Nominatim's usage policy forbids autocomplete, so it is
+  // only used on submit.
   const MAX_SUGGESTIONS = 6;
+  const SUGGESTION_TIMEOUT_MS = 5000; // give up quickly if the service is down
+
+  // Two-letter codes, so "Richmond, VA" can be matched against "Virginia".
+  const STATE_CODES = {
+    AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
+    CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
+    FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
+    IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana",
+    ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan",
+    MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
+    NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
+    NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota",
+    OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
+    RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+    TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia",
+    WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming"
+  };
+
+  // True if the typed state text matches this state name: the two-letter
+  // code ("va") or the start of the full name ("vir", "virginia").
+  function matchesState(stateName, typed) {
+    if (!typed) return true;
+    const name = (stateName || "").toLowerCase();
+    const code = STATE_CODES[typed.toUpperCase()];
+    return name.startsWith(typed) || (code !== undefined && code.toLowerCase() === name);
+  }
 
   async function fetchSuggestions(query, signal) {
-    const params = new URLSearchParams({
-      q: query,
-      limit: "10",
-      lang: "en",
-      // Rough bounding box around the US, including Alaska and Hawaii
-      bbox: "-171,18,-66,72"
-    });
-    ["place:city", "place:town", "place:village"].forEach(tag => params.append("osm_tag", tag));
+    // "Richmond, VA" -> search "Richmond", then keep only Virginia results.
+    const [cityPart, ...rest] = query.split(",");
+    const city = cityPart.trim();
+    const typedState = rest.join(",").trim().toLowerCase();
+    if (city.length < 2) return [];
 
-    const response = await fetch(`https://photon.komoot.io/api/?${params}`, { signal });
+    const params = new URLSearchParams({
+      name: city,
+      count: "20", // extra results so the state filter still leaves enough
+      language: "en",
+      format: "json",
+      countryCode: "US"
+    });
+
+    // Cancel on a newer keystroke (signal) or after the timeout.
+    const timeout = AbortSignal.timeout?.(SUGGESTION_TIMEOUT_MS);
+    const combined = timeout && AbortSignal.any ? AbortSignal.any([signal, timeout]) : signal;
+
+    const response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?${params}`,
+      { signal: combined }
+    );
     if (!response.ok) throw new Error(`Suggestion service responded with ${response.status}`);
 
-    const { features = [] } = await response.json();
+    const { results = [] } = await response.json(); // no "results" key = no matches
     const seen = new Set();
     const suggestions = [];
 
-    for (const { properties, geometry } of features) {
-      if (properties.countrycode !== "US" || !properties.name) continue;
-      const label = properties.state ? `${properties.name}, ${properties.state}` : properties.name;
+    for (const { name, admin1, latitude, longitude } of results) {
+      if (!name || !matchesState(admin1, typedState)) continue;
+      const label = admin1 ? `${name}, ${admin1}` : name;
       if (seen.has(label)) continue;
       seen.add(label);
 
-      const [longitude, latitude] = geometry.coordinates;
       suggestions.push({ label, latitude, longitude });
       if (suggestions.length === MAX_SUGGESTIONS) break;
     }
@@ -209,12 +247,29 @@
 
   function bindForm() {
     const form = document.querySelector("#city-search");
+    const input = document.querySelector("#city-query");
     const status = document.querySelector("#city-search-status");
     const submitButton = form.querySelector("button[type='submit']");
+    const defaultStatus = status.textContent; // the hint written in index.html
     const dismissSuggestions = bindSuggestions(
-      document.querySelector("#city-query"),
+      input,
       document.querySelector("#city-suggestions")
     );
+
+    // When the search is cleared from elsewhere (the map's Reset button sets
+    // searchQuery to "" and searchLocation to null), empty the box and put the
+    // original hint back. Only fires when a search was active before, so a
+    // failed lookup ("Could not find…") keeps its message.
+    let hadSearch = false;
+    app.subscribe(state => {
+      const hasSearch = Boolean(state.searchQuery || state.searchLocation);
+      if (hadSearch && !hasSearch) {
+        dismissSuggestions();
+        input.value = "";
+        status.textContent = defaultStatus;
+      }
+      hadSearch = hasSearch;
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();

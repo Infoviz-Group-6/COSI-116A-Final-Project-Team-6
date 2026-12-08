@@ -31,8 +31,7 @@
 
       searchLayer
         .selectAll(".search-distance-label")
-        .attr("y", d => d.y - 8 / k)
-        .style("font-size", `${14 / k}px`);
+        .attr("transform", d => `translate(${d.x},${d.y}) scale(${1 / k})`);
     }
 
     const zoom = d3.zoom()
