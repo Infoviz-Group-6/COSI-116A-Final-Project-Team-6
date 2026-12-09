@@ -68,6 +68,14 @@
 		grid-template-columns: 1fr;
 	}
 
+	#line-chart-panel.has-expanded-chart {
+		grid-template-columns: 1fr;
+	}
+
+	.trend-expand-button {
+		display: none;
+	}
+
 	.city-search__row {
 		grid-template-columns: 1fr;
 	}
