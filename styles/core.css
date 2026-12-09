@@ -67,8 +67,10 @@ h1, h2, h3 {
 		overflow:hidden;
 		height:200px;
 		z-index:9999;
+		pointer-events:none;
 	}
 	#forkongithub a{
+		pointer-events:auto;
 		width:200px;
 		position:absolute;
 		top:60px;
