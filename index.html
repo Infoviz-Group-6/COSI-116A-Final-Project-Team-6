@@ -237,7 +237,7 @@
     <!-- Visualization Explaination -->
     <section class="content-column project-writeup-section" aria-labelledby="visualization-explanation-heading">
       <h2 id="visualization-explanation-heading">Visualization Explanation</h2>
-      <p><em>Placeholder: add screenshots, design reasoning, a short interface walkthrough, and links to any presentation slides.</em></p>
+      <p>Our visualization has two main parts: an interactive map of major AI datacenters in the US, with layers that color each state by its context, and a timeline of AI model releases from US developers. Below we walk through how to use each part step by step, and explain why we designed it the way we did.</p>
 
       <!-- UI walk-through. Screenshots are PNGs captured from the running site
            (images/walkthrough/). Each step: figure, then "How to use it" and
@@ -254,12 +254,13 @@
         </figure>
         <div class="walkthrough-text">
           <h4>1. Get the overview</h4>
-          <p><em>Placeholder (how to use it): what one circle is; the four power groups in the legend; hollow circles mean zero estimated IT power; dragging the slider shows each facility's latest record for that year.</em></p>
-          <p><em>Placeholder (why we designed it this way): why size encodes IT power (a magnitude channel; cite Cleveland &amp; McGill, 1984); why a map is the main view (the data is spatial); overview first (cite Shneiderman, 1996).</em></p>
+          <p>When the page first loads, the map shows all 77 datacenters we were able to locate. Each circle is one datacenter, and its size and color show its estimated IT power, grouped into the four power groups in the legend on the right (0, under 200, 200–800, and over 800 MW). Hollow circles mark datacenters with zero estimated IT power. Dragging the year slider below the map from 2023 to 2026 shows each datacenter's most recent record for that year, so users can watch facilities appear and grow over time.</p>
+          <p>We chose a map as the main view because the core of our data is spatial: where datacenters are, and how close they are to the people using the visualization. We encoded IT power with circle size because size is a magnitude channel that works well for showing how much of something there is, even though people judge area less accurately than position or length (Cleveland &amp; McGill, 1984). However, understanding the limitation of just size, we also chose to double encode it with a color scale as well in order to compensate for the difficulty of comparison. Because exact values are hard to read from area, we grouped power into four groups, each with their own color,  and kept the exact number in the tooltip. Starting with every datacenter on screen also follows the "overview first" step of Shneiderman's (1996) visual information-seeking mantra, so users see the whole picture before they zoom in or filter.</p>
         </div>
       </div>
 
       <div class="walkthrough-step">
+        <div class="walkthrough-figures">
         <figure class="walkthrough-figure">
           <a href="images/walkthrough/02-details-tooltip.png">
             <img src="images/walkthrough/02-details-tooltip.png" loading="lazy" width="856" height="538"
@@ -267,10 +268,18 @@
           </a>
           <figcaption>Hovering a circle opens its tooltip: name, owner, estimated IT power and record date.</figcaption>
         </figure>
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/02b-stacked-fan-out.png">
+            <img src="images/walkthrough/02b-stacked-fan-out.png" loading="lazy" width="320" height="210"
+              alt="Close-up of Abilene, Texas: three data centers that share one location are fanned out into a small ring, the large OpenAI Stargate Abilene circle above and two smaller circles below, each joined by a thin line to a dot at the shared location.">
+          </a>
+          <figcaption>Clicking a stack in Abilene, TX fans out the three data centers that share that location, each linked back to the true spot.</figcaption>
+        </figure>
+        </div>
         <div class="walkthrough-text">
           <h4>2. Hover for details</h4>
-          <p><em>Placeholder (how to use it): which fields the tooltip shows; that states show their value on hover when a color layer is on.</em></p>
-          <p><em>Placeholder (why we designed it this way): details-on-demand keeps the map uncluttered (cite Shneiderman, 1996); why name and owner come first.</em></p>
+          <p>Hovering over any circle opens a tooltip with the datacenter's name, its owner, its estimated IT power, and the date of the record being shown. When one of the state color layers is turned on, hovering over a state also shows that state's value for the selected year. We also realized that some datacenters share the exact same location, like three sites in Abilene, TX, so their circles sit on top of each other. Hovering over one of these stacks lists every datacenter there, and clicking it fans the circles out into a small ring, with a thin line from each one back to its true location, so each datacenter can be hovered and selected on its own. Clicking anywhere else on the map or clicking Reset closes the stack again.</p>
+          <p>Putting these details in a tooltip instead of labeling every circle keeps the map from getting cluttered, since many datacenters sit close together in places like northern Virginia. This follows the "details on demand" step of Shneiderman's (1996) mantra: the overview stays clean, and the details are only one hover away. We put the name and owner first because those are what most users will recognize, while the power estimate and date give the context needed to read the circle's size. For stacked datacenters, we chose to keep the circles at their true location until the user asks to see them, instead of always spreading them apart, because moving them would make the map show datacenters in places they are not. Fanning them out on click is another form of details on demand (Shneiderman, 1996): the map stays accurate at a glance, and every datacenter is still only one click away.</p>
         </div>
       </div>
 
@@ -284,8 +293,8 @@
         </figure>
         <div class="walkthrough-text">
           <h4>3. Find your city</h4>
-          <p><em>Placeholder (how to use it): type a city, pick a suggestion, read the distance line; Reset returns to the full map.</em></p>
-          <p><em>Placeholder (why we designed it this way): ties to the “find the data center closest to me” task in the Task Analysis table and the “closer to home” motivation; why zoom plus a distance readout instead of a list.</em></p>
+          <p>To find the datacenter closest to you, type a city into the search bar at the top, pick the right match from the suggestions, and click Find city. The map zooms in on that city and draws a dashed line, labeled with the distance in miles, to the closest listed datacenter, and the line under the search bar names that datacenter and its address. Clicking Reset brings the map back to the full US view.</p>
+          <p>The city search supports the first task in our Task Analysis table, "finding the listed AI datacenter closest to my city", and it is the main way we tried to bring the impact of AI "close to home," as we describe in our Motivation. We chose to zoom the map and draw a line instead of just returning a list of nearby datacenters because the line keeps the result in its geographic context: users can see the distance, the direction, and any other datacenters nearby all at once. Locating a single item and then looking around it is a lookup task followed by exploration, which would be significantly more difficult without this function, and cost users a significantly higher cognitive load in just this first step.</p>
         </div>
       </div>
 
@@ -299,8 +308,8 @@
         </figure>
         <div class="walkthrough-text">
           <h4>4. Color the states</h4>
-          <p><em>Placeholder (how to use it): the four layer buttons, one at a time; reading the State color legend and its notes (e.g. 2026 is an estimate).</em></p>
-          <p><em>Placeholder (why we designed it this way): why a sequential, light-to-dark scheme for ordered values (cite Harrower &amp; Brewer, 2003); why the same four breaks for every year (a color change means a real change); why only one layer at a time.</em></p>
+          <p>The State context buttons on the left color each state by one of four measures: electricity use per person, population density, poverty rate, or Claude usage percentage. Only one layer can be on at a time on the main map. The State color legend on the right explains what each color means for the selected layer, and its notes point out where values are estimated, like electricity use for 2026.</p>
+          <p>Because these values are ordered from low to high, we used a sequential and discrete color scheme that goes from light to dark, so a darker state always means more, which is the kind of scheme Harrower and Brewer (2003) recommend for ordered data on maps. Each layer uses the same four color breaks for every year, so if a state changes color while you drag the slider, its value really changed and it was not just re-ranked against the other states. We only allow one layer at a time because putting several color schemes on the same states would make it impossible to tell which measure a color comes from.</p>
         </div>
       </div>
 
@@ -314,8 +323,8 @@
         </figure>
         <div class="walkthrough-text">
           <h4>5. Compare all four layers</h4>
-          <p><em>Placeholder (how to use it): open the comparison; hovering a state highlights it on every map.</em></p>
-          <p><em>Placeholder (why we designed it this way): juxtaposed small multiples vs. toggling between layers (cite Munzner, 2014); the same map shapes in each panel keep encodings consistent; linked hover (cite Roberts, 2007).</em></p>
+          <p>Clicking Compare all four layers opens a small map for each state layer side by side. The outlined map is the layer currently shown on the main map. Hovering over a state on any of the small maps highlights that same state on all of them, so you can quickly see how one state compares across every measure.</p>
+          <p>Since only one layer can be on the main map at a time, comparing layers would otherwise mean clicking back and forth, relying on a user remembering what the last map looked like. Showing the maps side by side as small multiples lets users compare with their eyes instead of their memory (Munzner, 2014). Every panel uses the same state shapes and layout, so the only thing that changes between them is the color, and the linked hover ties the views together so the same state is easy to find in each one (Roberts, 2007).</p>
         </div>
       </div>
 
@@ -329,8 +338,8 @@
         </figure>
         <div class="walkthrough-text">
           <h4>6. See what a state uses Claude for</h4>
-          <p><em>Placeholder (how to use it): turn on Usage Percentage, click a state, hover a rectangle for its share.</em></p>
-          <p><em>Placeholder (why we designed it this way): the map click drives the treemap (linking); why a treemap for part-to-whole shares; why categorical colors for unordered topics.</em></p>
+          <p>With the Usage Percentage layer on, clicking a state opens a treemap of what people in that state use Claude for. Each rectangle is one topic, and its size shows that topic's share of the state's Claude usage. Hovering over a rectangle shows its exact percentage.</p>
+          <p>The map click drives the treemap, so the two views are linked and the treemap always shows the state the user picked (Roberts, 2007). We used a treemap because each topic is a share of the state's overall usage, a part-to-whole relationship that area shows well while fitting many topics into a small space. The topics have no natural order, so we gave them categorical colors instead of a light-to-dark scale, which would wrongly suggest that some topics are "more" than others (Munzner, 2014).</p>
         </div>
       </div>
 
@@ -344,13 +353,15 @@
         </figure>
         <div class="walkthrough-text">
           <h4>7. Brush model releases</h4>
-          <p><em>Placeholder (how to use it): expand model releases; drag a box or click a lane to select; scroll to zoom dates; Reset view and Clear selections.</em></p>
-          <p><em>Placeholder (why we designed it this way): brushing and linking between the lanes and both charts (cite Becker &amp; Cleveland, 1987); the same developer colors in every view; the charts show timing, not cause.</em></p>
+          <p>Below the map, expand the model releases section to see a lane for each US developer, with a mark for every model they released. Users can drag a box over the lanes, or click a lane to select releases, then scroll over the timeline to zoom in on a range of dates, and use Reset view and Clear selections to start over. The selected releases are highlighted in the two charts below, which show the number of notable models released each year and the estimated IT capacity at US sites linked to those developers.</p>
+          <p>Selecting releases in the lanes and seeing them highlighted in both charts is a form of brushing and linking (Becker &amp; Cleveland, 1987), which lets users ask questions like "what was happening to datacenter capacity when these models came out?" without leaving the view entirely. Each developer keeps the same color in the lanes and in both charts, so users can follow one company across all three. We were careful to only show that releases and capacity changes happened at the same time, not that one caused the other, since they come from separate datasets.</p>
         </div>
       </div>
 
       <h3>Design justifications</h3>
-      <p><em>Placeholder: choices that span every view — the color strategy (sequential for ordered state values, categorical for developers and topics), consistent encodings across views, and Discover as the high-level task (cite Brehmer &amp; Munzner, 2013). Course theory to draw on: expressiveness and effectiveness (cite Mackinlay, 1986) and what–why–how (cite Munzner, 2014). Point to the Design Process section for how the design changed. This section needs 200+ words.</em></p>
+      <p>Across the whole visualization, we followed a few design choices so that every view reads the same way. Our high-level task is Discover (Brehmer &amp; Munzner, 2013): users explore the data and follow up on their own questions instead of being handed one answer, so the views are built to be explored together rather than read one at a time.</p>
+      <p>For color, we matched the color scheme to the type of data. State measures like electricity use, population density, and poverty are ordered values, so they use sequential light-to-dark schemes, while developers and Claude topics have no natural order, so they use categorical colors. This follows Mackinlay's (1986) expressiveness principle, which says an encoding should show exactly the relationships in the data and no more, so we never use ordered colors for data that has no order. For effectiveness, we used strong channels for the most important values: position on the map for location, size for datacenter power, and position along a shared time axis for model releases.</p>
+      <p>Using Munzner's (2014) what–why–how framework, we started from what the data is (spatial datacenters, state-level values, and dated model releases), then why users would look at it (to locate, compare, and discover trends), and only then chose how to show it. We also kept encodings consistent across views, so a developer or a state looks the same wherever it appears. Our Design Process section describes how these choices changed as we built the visualization.</p>
 
       <h3>Presentation slides</h3>
 
@@ -629,7 +640,6 @@
         <li>Roberts, J. C. (2007). State of the art: Coordinated &amp; multiple views in exploratory visualization. In <em>Fifth International Conference on Coordinated and Multiple Views in Exploratory Visualization (CMV 2007)</em> (pp. 61–71). IEEE. <a href="https://doi.org/10.1109/CMV.2007.20">https://doi.org/10.1109/CMV.2007.20</a></li>
         <li>Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. In <em>Proceedings 1996 IEEE Symposium on Visual Languages</em> (pp. 336–343). IEEE. <a href="https://doi.org/10.1109/VL.1996.545307">https://doi.org/10.1109/VL.1996.545307</a></li>
         <li>Stanford Institute for Human-Centered Artificial Intelligence. (2026). <em>The 2026 AI index report</em>. Stanford University. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">https://hai.stanford.edu/ai-index/2026-ai-index-report</a></li>
-        <li>Syeda, U. H., Murali, P., Roe, L., Berkey, B., &amp; Borkin, M. A. (2020). Design study “lite” methodology: Expediting design studies and enabling the synergy of visualization pedagogy and social good. In <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em> (pp. 1–13). ACM. <a href="https://doi.org/10.1145/3313831.3376829">https://doi.org/10.1145/3313831.3376829</a></li>
       </ul>
     </section>
   </main>

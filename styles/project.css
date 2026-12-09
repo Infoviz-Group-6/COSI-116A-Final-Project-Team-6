@@ -223,6 +223,13 @@
 	grid-template-areas: "text figure";
 }
 
+/* A step with two screenshots stacks them in the figure column. */
+.walkthrough-step > .walkthrough-figures {
+	grid-area: figure;
+	display: grid;
+	gap: 20px;
+}
+
 .walkthrough-step > .walkthrough-figure {
 	grid-area: figure;
 }
