@@ -1,0 +1,81 @@
+/* =============================================================================
+   palette.css — every chart color in one place
+   =============================================================================
+   The JavaScript never hard-codes colors: it reads these variables through
+   js/theme.js (Team6Theme.color / Team6Theme.colors), and the CSS legends use
+   them directly, so a color changed here updates the charts and legends alike.
+   ========================================================================== */
+
+:root {
+	/* State map (js/map.js, js/map-choropleth.js, js/map-small-multiples.js) */
+	--state-fill: #e8eef5;     /* no layer selected */
+	--state-stroke: #8798ae;
+	--state-no-data: #c4ccd6;  /* a layer is on but has no value for the state */
+
+	/* Choropleth layers: four quantile classes each, light to dark */
+	--choro-population-1: #edf8e9;
+	--choro-population-2: #bae4b3;
+	--choro-population-3: #74c476;
+	--choro-population-4: #238b45;
+
+	--choro-electricity-1: #fffbd6;
+	--choro-electricity-2: #fde68a;
+	--choro-electricity-3: #facc15;
+	--choro-electricity-4: #a16207;
+
+	--choro-poverty-1: #fee5d9;
+	--choro-poverty-2: #fcae91;
+	--choro-poverty-3: #fb6a4a;
+	--choro-poverty-4: #cb181d;
+
+	--choro-usage-1: #f3e8ff;
+	--choro-usage-2: #c084fc;
+	--choro-usage-3: #9333ea;
+	--choro-usage-4: #581c87;
+
+	/* Data-center circles by IT-power bin (js/map-data.js circleColor and the
+	   capacity legend in map-layout.css / map.css) */
+	--facility-0: #ffffff;     /* 0 MW: hollow, not yet operating */
+	--facility-1: #efdcc0;     /* > 0 – < 200 MW */
+	--facility-2: #cf9f6e;     /* 200 – 800 MW */
+	--facility-3: #8a5d40;     /* > 800 MW */
+	--facility-stroke: #263348;
+
+	/* Model-release developer lanes (js/timeline.js). 1–8 are Tableau 10's
+	   first eight; the extras cover lanes beyond them. */
+	--dev-1: #4e79a7;
+	--dev-2: #f28e2c;
+	--dev-3: #e15759;
+	--dev-4: #76b7b2;
+	--dev-5: #59a14f;
+	--dev-6: #edc949;
+	--dev-7: #af7aa1;
+	--dev-8: #ff9da7;
+	--dev-extra-1: #9c755f;
+	--dev-extra-2: #17becf;
+	--dev-extra-3: #1f4e79;
+	--dev-extra-4: #bcbd22;
+	--dev-extra-5: #e377c2;
+	--dev-extra-6: #8c564b;
+	--dev-extra-7: #aec7e8;
+	--dev-extra-8: #ff9896;
+	--dev-extra-9: #98df8a;
+	--dev-unreported: #bab0ac;
+	--dev-collaborations: #667085;
+
+	/* Claude topic treemap tiles (js/treemap.js): Tableau 10, cycled */
+	--treemap-1: #4e79a7;
+	--treemap-2: #f28e2c;
+	--treemap-3: #e15759;
+	--treemap-4: #76b7b2;
+	--treemap-5: #59a14f;
+	--treemap-6: #edc949;
+	--treemap-7: #af7aa1;
+	--treemap-8: #ff9da7;
+	--treemap-9: #9c755f;
+	--treemap-10: #bab0ab;
+
+	/* Model-release trend charts: reference lines (js/model-release-trends.js) */
+	--trend-all-facilities: #7a8795;
+	--trend-selected-total: #172b4d;
+}

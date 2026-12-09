@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team 6: AI Development and Infrastructure, COSI 116A F26</title>
+  <title>Project Team 6: AI Development and Infrastructure, COSI 116A F26</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
   <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg">
@@ -18,7 +18,7 @@
   <header class="project-header">
     <div class="project-header__content">
       <p class="project-eyebrow">COSI 116A · Information Visualization · Fall 2026</p>
-      <h1>AI Development and Infrastructure</h1>
+      <h1>Project Team 6: AI Development and Infrastructure, COSI 116A F26</h1>
       <p class="project-team">Team 6: Grant Shubin, Kiya Gedamu, Charlize Villanueva, and Mashequr Khan</p>
       <p class="project-course-note">
         Project-long course project for
@@ -305,6 +305,20 @@
     <!-- Task Analysis -->
     <section class="content-column project-writeup-section" aria-labelledby="task-analysis-heading">
       <h2 id="task-analysis-heading">Task Analysis</h2>
+      <h3>Task summary</h3>
+      <p>The table below summarizes how each domain task maps to an abstract visualization task and to the part of the interface that supports it. All of them sit under the high-level <strong>Discover</strong> task described below.</p>
+      <table>
+        <thead>
+          <tr><th>Domain task</th><th>Abstract task</th><th>Supported by</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Find the listed AI data center closest to my city</td><td>Locate / look up</td><td>City search: zooms to the city, highlights the closest facility, and shows the distance</td></tr>
+          <tr><td>See how data-center capacity changed over time</td><td>Discover trends</td><td>Year slider; circle size and color show each facility's estimated IT power</td></tr>
+          <tr><td>Compare state context (population density, electricity use, poverty, Claude usage)</td><td>Compare / identify extremes</td><td>State-color layers, one at a time, and the side-by-side small multiples</td></tr>
+          <tr><td>See what people in a state use Claude for</td><td>Summarize / explore</td><td>Usage Percentage layer: clicking a state opens its topic treemap</td></tr>
+          <tr><td>Compare developers' model releases over time</td><td>Compare / discover trends</td><td>Developer lanes with zoom and selection, linked to annual model-count and IT-capacity charts</td></tr>
+        </tbody>
+      </table>
       <p>Our intended audience is members of the public who want to understand where major AI data centers are located, including how close listed facilities are to their own communities. The high-level task is <strong>Discover</strong>: explore the data, find patterns, and follow up on questions that arise without assuming that the measures are causally connected.</p>
       <p>On the map, users can search for a city, identify the closest listed data center, and inspect its estimated IT capacity. The year slider changes which facility records appear. State-color controls let users explore population density, electricity use per person, poverty, or Claude usage. When Claude usage is selected, choosing a state opens a treemap of reported artifact topics for that state.</p>
       <p>The model-release section supports a different discovery task. Users can scan developer lanes over time, zoom into crowded periods, and select individual releases or groups of releases. The selection links to annual charts of notable-model counts and estimated IT capacity at associated U.S. sites. This section stays separate from the map because model releases are organized by developer and year rather than by a geographic location that can be matched to a map point.</p>
@@ -410,6 +424,7 @@
   <script src="lib/d3.v7/d3.v7.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
   <script src="js/app-state.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/map-data.js"></script>
   <script src="js/map-zoom.js"></script>
   <script src="js/map-scale-bar.js"></script>

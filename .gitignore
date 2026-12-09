@@ -1,2 +1,6 @@
 # Raw Census estimates (13.8 MB); only needed to rerun scripts/build_population_density.py
 data/raw/sc-est2025-alldata6.csv
+
+# Python bytecode caches (created when scripts run)
+__pycache__/
+*.pyc

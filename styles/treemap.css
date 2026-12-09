@@ -27,6 +27,11 @@
   color: #a5d8ff;
 }
 
+/* Treemap title text (class set in js/treemap.js) */
+.treemap-title {
+  fill: var(--ink);
+}
+
 /* Treemap section */
 .treemap-section {
   margin-top: 0;

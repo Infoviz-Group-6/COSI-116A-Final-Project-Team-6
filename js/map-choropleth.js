@@ -27,8 +27,10 @@
   // All map modules hang their helpers off one shared namespace object.
   const map = window.Team6Map = window.Team6Map || {};
 
-  const NEUTRAL_FILL = "#e8eef5"; // state color when no layer is selected
-  const NO_DATA_FILL = "#808080"; // state color when a layer has no value for it
+  // Colors come from styles/palette.css (read through js/theme.js).
+  const theme = window.Team6Theme;
+  const NEUTRAL_FILL = theme.color("--state-fill");     // no layer is selected
+  const NO_DATA_FILL = theme.color("--state-no-data");  // a layer has no value for the state
 
   const STATE_ABBR_TO_NAME = {
     AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
@@ -64,7 +66,7 @@
     population: {
       title: "Population density",
       file: "data/processed/state-population-density.csv",
-      colors: ["#edf8e9", "#bae4b3", "#74c476", "#238b45"], // greens
+      colors: theme.colors("--choro-population", 4), // greens
       value: d => d.density_per_sq_mi,
       legendLabel: year => `People per sq mi of land (${year} Census est.)`,
       formatBreak: d3.format(",.0f"),
@@ -89,7 +91,7 @@
     electricity: {
       title: "Electricity use",
       file: "data/processed/state-electricity-per-capita.csv",
-      colors: ["#fffbd6", "#fde68a", "#facc15", "#a16207"], // yellows
+      colors: theme.colors("--choro-electricity", 4), // yellows
       value: d => d.mwh_per_person,
       // The newest year is estimated from partial-year EIA sales.
       legendLabel: (year, row) => row?.is_estimate
@@ -130,7 +132,7 @@
     poverty: {
       title: "Poverty rate",
       file: "data/processed/state-poverty-rate.csv",
-      colors: ["#fee5d9", "#fcae91", "#fb6a4a", "#cb181d"], // reds
+      colors: theme.colors("--choro-poverty", 4), // reds
       value: d => d.poverty_rate,
       legendLabel: year => `Percent of people in poverty (${year} Census SAIPE)`,
       formatBreak: d => `${d3.format(".1f")(d)}%`,
@@ -164,7 +166,7 @@
     usage: {
       title: "Usage percentage",
       file: "data/processed/Anthropic-Usage-pct-aggregated.csv",
-      colors: ["#f3e8ff", "#c084fc", "#9333ea", "#581c87"], // purples
+      colors: theme.colors("--choro-usage", 4), // purples
       value: d => d.usage_pct,
       legendLabel: () => "Share of nationwide Claude usage (%)",
       legendNote: () => "Percentages are averaged over usage data from April 2026 - May 2026.",

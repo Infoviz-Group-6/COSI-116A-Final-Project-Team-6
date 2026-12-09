@@ -127,13 +127,9 @@
   // to full history recolored and reordered the shared organizations.
   // ---------------------------------------------------------------------------
   let developerOrder = [];
-  let developerColor = d3.scaleOrdinal().unknown("#bab0ac");
-  const UNREPORTED_COLOR = "#bab0ac"; // neutral gray for "Unreported"
-  // Additional colors for lanes beyond the Tableau 10 palette.
-  const EXTRA_COLORS = [
-    "#9c755f", "#17becf", "#1f4e79", "#bcbd22", "#e377c2",
-    "#8c564b", "#aec7e8", "#ff9896", "#98df8a"
-  ];
+  // Lane colors live in styles/palette.css (--dev-*), read via js/theme.js.
+  // They are read when the palette is built (after the data loads).
+  let developerColor = d3.scaleOrdinal();
 
   // The visible lane order is alphabetical; developerOrder keeps colors stable.
   function sortLanes(lanes) {
@@ -146,17 +142,21 @@
   function buildDeveloperPalette() {
     developerOrder = selectOrganizations();
 
+    const theme = window.Team6Theme;
+    const unreported = theme.color("--dev-unreported"); // neutral gray
+    const mainColors = theme.colors("--dev", 8);          // Tableau 10's first 8
+    const extraColors = theme.colors("--dev-extra", 9);   // lanes beyond those
     let extra = 0;
     const colors = developerOrder.map((organization, i) => {
-      if (organization === "Unreported") return UNREPORTED_COLOR;
-      if (organization === "Collaborations") return "#667085";
-      if (i < 8) return d3.schemeTableau10[i];
-      return EXTRA_COLORS[extra++ % EXTRA_COLORS.length];
+      if (organization === "Unreported") return unreported;
+      if (organization === "Collaborations") return theme.color("--dev-collaborations");
+      if (i < 8) return mainColors[i];
+      return extraColors[extra++ % extraColors.length];
     });
     developerColor = d3.scaleOrdinal()
       .domain(developerOrder)
       .range(colors)
-      .unknown(UNREPORTED_COLOR);
+      .unknown(unreported);
   }
 
   function renderYear(state) {

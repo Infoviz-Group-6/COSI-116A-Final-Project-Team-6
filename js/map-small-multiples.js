@@ -33,7 +33,8 @@
   const LAYER_ORDER = ["population", "electricity", "poverty", "usage"]; // left to right
   const WIDTH = 320;  // SVG viewBox size of each small map; CSS scales it
   const HEIGHT = 200;
-  const NO_DATA_FILL = "#c4ccd6";
+  // Same "no data" gray as the main map (styles/palette.css).
+  const NO_DATA_FILL = window.Team6Theme.color("--state-no-data");
 
   // Linked highlighting: outline one state on the main map and every small
   // multiple at the same time (pass null to clear). Uses the `is-linked`

@@ -48,7 +48,7 @@
 .capacity-circle--zero {
   width: 10px;
   height: 10px;
-  background: #ffffff;
+  background: var(--facility-0); /* palette.css */
 }
 
 .legend-note {

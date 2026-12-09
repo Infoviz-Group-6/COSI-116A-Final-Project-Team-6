@@ -201,7 +201,7 @@
               .attr("fill", d => map.circleColor(d.power))
               // Slightly see-through so overlapping circles stay visible.
               .attr("fill-opacity", d => d.power === 0 ? 1 : 0.85)
-              .attr("stroke", "#263348")
+              .attr("stroke", window.Team6Theme.color("--facility-stroke"))
               .attr("stroke-width", 2)
               .attr("tabindex", 0)
               .attr("role", "img")
@@ -239,7 +239,6 @@
   
             tooltip.hide();
             visibleCenters = visible;
-            console.log(`Year ${year}: ${visible.length} Epoch centers displayed`);
           }
   
   
