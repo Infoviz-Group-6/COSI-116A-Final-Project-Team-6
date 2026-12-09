@@ -23,13 +23,15 @@
     if (!track || !slides.length) return;
 
     let current = 0;
+    // What one item is called in the dots' labels: data-carousel-item="slide".
+    const itemName = root.dataset.carouselItem || "sketch";
 
     // One dot button per slide.
     const dots = slides.map((slide, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "carousel__dot";
-      dot.setAttribute("aria-label", `Show sketch ${i + 1} of ${slides.length}`);
+      dot.setAttribute("aria-label", `Show ${itemName} ${i + 1} of ${slides.length}`);
       dot.addEventListener("click", () => goTo(i));
       dotsBox?.append(dot);
       return dot;

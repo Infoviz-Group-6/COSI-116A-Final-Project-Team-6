@@ -238,6 +238,84 @@
     <section class="content-column project-writeup-section" aria-labelledby="visualization-explanation-heading">
       <h2 id="visualization-explanation-heading">Visualization Explanation</h2>
       <p><em>Placeholder: add screenshots, design reasoning, a short interface walkthrough, and links to any presentation slides.</em></p>
+
+      <!-- Presentation slide carousel: same component as the design sketches
+           (js/carousel.js, styles/carousel.css). Slide images in images/slides/
+           were rendered from files/presentation-slides.pdf with pdftoppm. -->
+      <div class="carousel" data-carousel data-carousel-item="slide" role="region" aria-roledescription="carousel" aria-label="Presentation slides" tabindex="0">
+        <ul class="carousel__track">
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="1 of 7">
+            <figure>
+              <a href="images/slides/slide-1.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-1.jpg" loading="lazy"
+                  alt="Title slide: Project Team 6: AI Model Development, Design Study. COSI 116A, Professor Dylan Cashman, Brandeis University. Grant Shubin, Charlize Villanueva, Kiya Gedamu, Mashequr Khan.">
+              </a>
+              <figcaption>Slide 1: Title</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="2 of 7">
+            <figure>
+              <a href="images/slides/slide-2.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-2.jpg" loading="lazy"
+                  alt="Why this topic: AI growth depends on data centers and electricity. Why closer to home: national statistics feel distant. The project: an interactive U.S. map of 77 major AI data centers with state comparisons, Claude usage and model releases. Beside it, four small U.S. maps of population density, electricity use, poverty rate and AI usage.">
+              </a>
+              <figcaption>Slide 2: Problem statement</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="3 of 7">
+            <figure>
+              <a href="images/slides/slide-3.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-3.jpg" loading="lazy"
+                  alt="Datasets: Epoch AI data centers, EIA electricity, Census demographics, Anthropic Economic Index, and Epoch AI notable models, each with how it was processed.">
+              </a>
+              <figcaption>Slide 3: Datasets</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="4 of 7">
+            <figure>
+              <a href="images/slides/slide-4.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-4.jpg" loading="lazy"
+                  alt="Interview results with Team 5: uses AI daily, not worried, unsure of development, jobs, and data centers. These shaped the design: Claude usage, poverty layer and model timeline, with Discover as the high-level task.">
+              </a>
+              <figcaption>Slide 4: Interview results</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 7">
+            <figure>
+              <a href="images/slides/slide-5.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-5.jpg" loading="lazy"
+                  alt="Initial sketches: a hand-drawn map of AI data centers sized by IT power, a Claude usage map with a treemap and a tilegram idea, and model-release lanes with line charts.">
+              </a>
+              <figcaption>Slide 5: Initial sketches</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="6 of 7">
+            <figure>
+              <a href="images/slides/slide-6.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-6.jpg" loading="lazy"
+                  alt="Final sketches: the main map with city search and zoom view, the filter view with a state choropleth, and the Claude usage tilegram with a scatter plot, treemap and pie chart.">
+              </a>
+              <figcaption>Slide 6: Final sketches</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="7 of 7">
+            <figure>
+              <a href="images/slides/slide-7.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-7.jpg" loading="lazy"
+                  alt="Closing slide: Thanks! Any questions?">
+              </a>
+              <figcaption>Slide 7: Thanks</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__button" data-carousel-prev aria-label="Previous slide">&larr; Previous</button>
+          <div class="carousel__dots" role="group" aria-label="Choose a slide"></div>
+          <span class="carousel__counter" aria-live="polite"></span>
+          <button type="button" class="carousel__button" data-carousel-next aria-label="Next slide">Next &rarr;</button>
+        </div>
+      </div>
+      <p class="slides-download"><a href="files/presentation-slides.pdf" target="_blank" rel="noopener">Open the slides as a PDF</a></p>
     </section>
 
     <!-- Data Analysis -->

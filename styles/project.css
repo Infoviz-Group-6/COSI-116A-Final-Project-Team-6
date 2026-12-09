@@ -202,6 +202,13 @@
 	font-weight: var(--font-weight-bold);
 }
 
+/* PDF link under the presentation slide carousel */
+.project-writeup-section .slides-download {
+	margin-top: 0;
+	font-size: var(--font-size-note);
+	text-align: center;
+}
+
 /* Let the table scroll sideways instead of squishing on phones */
 @media (max-width: 640px) {
 	.project-writeup-section table {
