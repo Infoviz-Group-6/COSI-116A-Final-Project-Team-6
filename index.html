@@ -252,7 +252,7 @@
         <li><strong>US Energy Information Administration (EIA):</strong> electricity sales for each state from the Electric Power Annual and Electric Power Monthly reports.</li>
         <li><strong>Census Small Area Income and Poverty Estimates (SAIPE):</strong> state poverty rates for 2023 and 2024.</li>
         <li><strong>Anthropic Claude Usage Data:</strong> state-level data from April and May 2026 on the kinds of things people create with Claude.</li>
-        <li><strong>Epoch AI Notable Models:</strong> 1,180 notable AI models and the developers who released them.</li>
+        <li><strong>Epoch AI Notable Models:</strong> 1,078 model records in the local CSV, with developer names and release metadata.</li>
       </ul>
       <p>We also used a US states TopoJSON file for the base map and NRG Map to fill in datacenter locations we could not find otherwise.</p>
 
@@ -287,7 +287,7 @@
       <h3>Preparation Steps</h3>
       <p>For the datacenters, we filtered Epoch AI's dataset down to just the US and used the US Census geocoder to find where each one is located, only keeping a location when the address matched exactly one place. That matched 34 datacenters. For the other 43, we looked them up by name in NRG Map and only kept the match if there was exactly one and it fell inside the US, which left us with 77 datacenters. In the browser, we clean up the owner names, group each datacenter's timeline records by date, and show each datacenter's most recent record for the year the user picks on the slider. Each datacenter is then sized into one of four power groups.</p>
       <p>For population density, we added up the Census population for each state across all ages and races and divided it by the state's land area (not counting water). For electricity use, we took the "All Sectors" electricity sales for each state, converted them to MWh, and divided by the state's population. Since 2026 is not over yet, we estimated it by scaling the 2025 total by how 2026 sales through August compared to 2025 sales through August, and used 2025 population since there is no 2026 estimate yet. For poverty, we pulled out the state rows from the SAIPE files, keeping the poverty rate and its confidence interval. All three layers use the same four color breaks across every year, so if a state changes color over time, it is because something actually changed and not just because states were re-ranked.</p>
-      <p>For the Claude usage data, we pulled out the state-level artifact percentages and turned the codes into readable state names and artifact types. For the model timeline, we cleaned up the model and developer names, dropped any models without a valid date, and kept the eight developers with the most releases.</p>
+      <p>For the Claude usage data, we pulled out the state-level artifact percentages and turned the codes into readable state names and artifact types. For the model timeline, we excluded records without valid dates and organizations outside the United States. We show developers that have a recorded association with at least one U.S. data center with a positive IT-capacity estimate. Their lanes are alphabetical and include the full available history, which begins in 2007. Selecting model releases links the lanes to annual model counts and estimated IT capacity at associated U.S. sites. These are separate datasets: the capacity chart does not show electricity consumed by each developer, and the linked trends do not establish that model releases caused capacity changes.</p>
 
       <h3>Important Limitations</h3>
       <ul>
@@ -297,7 +297,7 @@
         <li><strong>Some datacenter locations are less precise.</strong> Locations from NRG Map were matched by name instead of by address, and the NRG file is not saved in our repo, so this step can't be rerun right now.</li>
         <li><strong>Some years are estimated or missing.</strong> 2026 electricity use is estimated from partial-year sales, and poverty data only goes through 2024, so later years on the slider show the most recent available data.</li>
         <li><strong>The Claude data only covers one AI tool over two months.</strong> It shows how people use Claude, not AI as a whole, and only for April and May 2026.</li>
-        <li><strong>The model timeline only shows the top eight developers,</strong> so smaller developers are left out.</li>
+        <li><strong>The developer timeline is a filtered view.</strong> It includes dated releases from U.S. organizations that have a recorded link to a U.S. site with a positive IT-capacity estimate; it leaves out other developers and models.</li>
         <li><strong>The source of our base map is not recorded.</strong></li>
       </ul>
     </section>
@@ -305,9 +305,10 @@
     <!-- Task Analysis -->
     <section class="content-column project-writeup-section" aria-labelledby="task-analysis-heading">
       <h2 id="task-analysis-heading">Task Analysis</h2>
-      <p>The main goal of our visualization is to help users explore where major AI data centers are located in the US and how their development relates to other factors, such as electricity consumption, population density, and poverty rates.</p>
-      <p>Users can search for a city , find the closest listed data center, and view its estimated power capacity. They can also use the year slider to see how data centers have developed over time, compare different states, and explore Claude usage and AI model releases.</p>
-      <p>The main task involves locating data centers, comparing values across states, identifying changes over time, and viewing additional details through interactions. Our goal is to make these datasets easier to explore together and help users identify patterns, without necessarily suggesting a direct relationship between them.</p>
+      <p>Our intended audience is members of the public who want to understand where major AI data centers are located, including how close listed facilities are to their own communities. The high-level task is <strong>Discover</strong>: explore the data, find patterns, and follow up on questions that arise without assuming that the measures are causally connected.</p>
+      <p>On the map, users can search for a city, identify the closest listed data center, and inspect its estimated IT capacity. The year slider changes which facility records appear. State-color controls let users explore population density, electricity use per person, poverty, or Claude usage. When Claude usage is selected, choosing a state opens a treemap of reported artifact topics for that state.</p>
+      <p>The model-release section supports a different discovery task. Users can scan developer lanes over time, zoom into crowded periods, and select individual releases or groups of releases. The selection links to annual charts of notable-model counts and estimated IT capacity at associated U.S. sites. This section stays separate from the map because model releases are organized by developer and year rather than by a geographic location that can be matched to a map point.</p>
+      <p>These views help users explore where facilities are located and what the available datasets say about state context, Claude activity, model releases, and linked site capacity. They do not measure a data center's direct effect on a state or community. The task is to inspect the evidence and notice possible patterns, not to treat visual overlap as proof of cause.</p>
     </section>
 
     <!-- Design Process -->
