@@ -16,6 +16,8 @@
 	--font-size-label: 0.75rem;
 	--font-size-note: 0.8rem;
 	--font-size-control: 0.85rem;
+	--viz-label-size: 14px;
+	--viz-note-size: 13px;
 	--font-weight-regular: 400;
 	--font-weight-bold: 700;
 }

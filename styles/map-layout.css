@@ -27,7 +27,7 @@
 .legend-unit {
 	margin: 4px 0 14px;
 	color: var(--muted);
-	font-size: var(--font-size-label);
+	font-size: var(--viz-note-size);
 }
 
 .size-key {
@@ -36,7 +36,7 @@
 	align-items: center;
 	min-height: 54px;
 	color: var(--ink);
-	font-size: var(--font-size-note);
+	font-size: var(--viz-label-size);
 }
 
 /* Bottom-left scale bar, drawn into the map SVG by js/map-scale-bar.js */
@@ -56,7 +56,7 @@
 
 .map-scale-bar__label {
 	fill: var(--ink);
-	font-size: 14px;
+	font-size: var(--viz-label-size);
 	font-weight: var(--font-weight-bold);
 }
 
@@ -144,6 +144,6 @@
 	flex-direction: column;
 	justify-content: space-between;
 	color: var(--muted);
-	font-size: var(--font-size-label);
+	font-size: var(--viz-note-size);
 }
 

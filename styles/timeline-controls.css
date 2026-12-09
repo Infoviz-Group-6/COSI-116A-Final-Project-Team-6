@@ -92,6 +92,7 @@
 .timeline-actions {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	gap: 8px;
 	justify-content: flex-end;
 }
@@ -103,78 +104,5 @@
 	font-size: var(--font-size-control);
 	font-weight: var(--font-weight-bold);
 	cursor: pointer;
-}
-
-.expandable-panel {
-	margin-top: 18px;
-	padding-top: 18px;
-	border-top: 1px solid var(--border);
-}
-
-.line-chart-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 14px;
-	margin-top: 14px;
-}
-
-#model-release-view {
-	position: relative;
-	display: block;
-	overflow-x: auto;
-	padding: 12px;
-	text-align: left;
-}
-
-.release-tooltip {
-	word-break: break-word;
-}
-
-#model-release-view svg {
-	display: block;
-	width: 100%;
-	min-width: 760px;
-	height: auto;
-}
-
-.model-lane-note {
-	fill: var(--muted);
-	font-size: 12px;
-}
-
-.model-release-marks circle {
-	stroke: #ffffff;
-	stroke-width: 1.5;
-	cursor: pointer;
-}
-
-/* Clicked release (js/timeline.js): same dark ring as focus, but it stays
-   when the chart is redrawn for full history / modern period. */
-.model-release-marks circle.is-selected {
-	stroke: var(--ink);
-	stroke-width: 3;
-}
-
-/* "Selected: model · developer · date" caption under the lanes */
-.release-selection {
-	margin: 6px 0 0;
-	color: var(--ink);
-	font-size: var(--font-size-note);
-	text-align: left;
-}
-
-.release-selection strong {
-	font-weight: var(--font-weight-bold);
-}
-
-/* Focus ring only for keyboard focus (Tab). With plain :focus, a mouse
-   click left the ring on a dot even after clicking it again to deselect. */
-.model-release-marks circle:focus {
-	outline: none;
-}
-
-.model-release-marks circle:focus-visible {
-	stroke: var(--ink);
-	stroke-width: 3;
 }
 

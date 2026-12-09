@@ -5,7 +5,9 @@
 @import url("styles/workspace.css");
 @import url("styles/city-search.css");
 @import url("styles/map-layout.css");
-@import url("styles/timeline.css");
+@import url("styles/timeline-controls.css");
+@import url("styles/model-trends.css");
+@import url("styles/model-release-lanes.css");
 @import url("styles/claude.css");
 @import url("styles/responsive.css");
 @import url("styles/treemap.css");

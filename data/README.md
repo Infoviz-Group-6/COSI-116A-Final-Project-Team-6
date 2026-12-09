@@ -13,6 +13,7 @@ Run every script from the repository root, for example `python scripts/build_pop
 |---|---|
 | `epoch-data-centers.csv` | Epoch AI, AI data centers |
 | `epoch-data-center-timelines.csv` | Epoch AI, data-center timeline records |
+| `epoch-data-center-chip-quantities.csv` | Epoch AI, chip estimates with facility owner/user links and confidence labels; used only to connect developer names to sites, while plotted capacity still comes from the timeline's IT-power estimates |
 | `epoch-notable-models.csv` | Epoch AI, notable AI models |
 | `Anthropic-Data-Filtered-US.csv` | Anthropic Claude usage data (U.S. rows only) |
 | `sc-est2025-alldata6.csv` | Census Vintage 2025 population estimates. This file is too large for Git, so it's gitignored. Download it yourself to rerun the population script. |

@@ -39,7 +39,7 @@ The site is static HTML, CSS, and JavaScript. D3 and TopoJSON are included in `l
 - Choose a state-context layer to color the map. The data-center circles remain visible.
 - Move the year slider to view data-center records through the selected year.
 - With **Usage Percentage** selected, click a state to see its Claude topic treemap.
-- Expand **Model releases** to see the developer timeline. The full-history control includes older releases; this timeline is separate from the data-center year slider.
+- Expand **Model releases** to see the seven companies with linked U.S. site-capacity estimates. Click individual model points to select or deselect them, or drag a box to select releases across dates and companies. The active selection box remains visible so it can be moved or resized; matching points update across the lanes and both charts. You can also click or brush annual chart points to select matching company-year releases. Selected years stand out while the rest of each trend stays muted for context. The charts summarize data by year; the capacity chart shows a point only when an estimate is available for that year. Click a company label to select all its releases; click outside the charts or use **Clear selections** to reset. The timeline shows the full available range, starting in 2007, and is separate from the data-center year slider.
 
 ## Data and supplemental scripts
 
