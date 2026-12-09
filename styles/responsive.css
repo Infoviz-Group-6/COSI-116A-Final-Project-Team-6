@@ -57,8 +57,11 @@
 		display: block;
 	}
 
-	.project-header__content > .reference-link {
-		display: inline-block;
+	/* Header links sit under the header text, side by side, wrapping */
+	.project-header__content > .header-links {
+		flex-direction: row;
+		flex-wrap: wrap;
+		max-width: none;
 		margin-top: 10px;
 	}
 

@@ -116,12 +116,28 @@
           }
   
           // Click / Enter on a circle: open a collapsed stack, else select it.
-          function activateCenter(d) {
+          // `event` is passed for mouse/touch clicks only (not keyboard).
+          function activateCenter(d, event) {
             if (d.stackSize > 1 && stackKey(d) !== expandedKey) {
               setExpanded(stackKey(d));
+              if (event) clearClickHighlight(event.currentTarget);
               return;
             }
             toggleCenter(d);
+          }
+
+          // After a click opens a stack, the clicked circle glides away but
+          // would keep its dark hover/focus outline: the click focused it, and
+          // browsers only re-check :hover when the mouse moves. Drop the focus
+          // and mute hover outlines (.is-spreading in map.css) until the next
+          // mouse movement. Keyboard users keep their focus ring.
+          function clearClickHighlight(circle) {
+            circle.blur();
+            centerLayer.classed("is-spreading", true);
+            const svgNode = centerLayer.node().ownerSVGElement;
+            svgNode.addEventListener("pointermove", () => {
+              centerLayer.classed("is-spreading", false);
+            }, { once: true });
           }
   
   
@@ -205,7 +221,7 @@
                 tooltip.focus(event.currentTarget);
               })
               .on("blur", () => tooltip.hide())
-              .on("click", (event, d) => activateCenter(d))
+              .on("click", (event, d) => activateCenter(d, event))
               .on("keydown", (event, d) => {
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
