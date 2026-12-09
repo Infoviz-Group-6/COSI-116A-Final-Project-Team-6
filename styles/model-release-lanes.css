@@ -1,0 +1,90 @@
+.lane-brush .overlay {
+	cursor: default;
+}
+
+.lane-brush .overlay:active {
+	cursor: crosshair;
+}
+
+.trend-brush .selection {
+	fill: rgba(230, 0, 126, 0.06);
+	stroke: #e6007e;
+	stroke-width: 0.75px;
+	vector-effect: non-scaling-stroke;
+}
+
+.trend-brush .handle {
+	fill: #e6007e;
+}
+
+.lane-brush .selection {
+	fill: rgba(230, 0, 126, 0.06);
+	stroke: #e6007e;
+	stroke-width: 0.75px;
+	vector-effect: non-scaling-stroke;
+}
+
+.lane-brush .handle {
+	fill: #e6007e;
+}
+
+.model-lane-bands rect {
+	fill: transparent;
+	stroke: transparent;
+	pointer-events: none;
+}
+
+.model-lane-bands rect.is-selected {
+	fill: var(--accent-soft);
+	stroke: var(--accent);
+}
+
+.model-release-marks circle.release-point-muted {
+	opacity: 0.2;
+}
+
+.model-release-marks circle.release-point-selected {
+	stroke: var(--accent);
+	stroke-width: 3px;
+}
+
+#model-release-view {
+	position: relative;
+	display: block;
+	overflow-x: auto;
+	padding: 12px;
+	text-align: left;
+}
+
+.release-tooltip {
+	word-break: break-word;
+}
+
+#model-release-view svg {
+	display: block;
+	width: 100%;
+	min-width: 760px;
+	height: auto;
+}
+
+.model-lane-note {
+	fill: var(--muted);
+	font-size: var(--viz-note-size);
+}
+
+.model-release-marks circle {
+	stroke: #ffffff;
+	stroke-width: 1.5;
+}
+
+/* Focus ring only for keyboard focus (Tab). With plain :focus, a mouse
+   click left the ring on a dot even after clicking it again to deselect. */
+.model-release-marks circle:focus {
+	outline: none;
+}
+
+.model-release-marks circle:focus-visible {
+	stroke: var(--ink);
+	stroke-width: 3;
+}
+
