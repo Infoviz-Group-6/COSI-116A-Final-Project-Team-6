@@ -75,62 +75,78 @@
 	text-align: center;
 }
 
+/* Controls read like a page turner: ←  3 / 6  → in the body type, no boxes. */
 .carousel__controls {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	flex-wrap: wrap;
-	gap: 12px;
-	padding: 6px 0 0;
+	gap: 18px;
+	padding: 2px 0 0;
 }
 
 .carousel__button {
-	min-height: 36px;
-	padding: 6px 12px;
-	border: 1px solid var(--accent);
-	border-radius: 2px;
-	color: var(--accent);
-	background: var(--surface);
+	padding: 0 6px;
+	border: 0;
+	background: none;
+	color: var(--ink);
 	font: inherit;
-	font-size: var(--font-size-control);
-	font-weight: var(--font-weight-bold);
+	font-size: 1.5rem;
+	line-height: 1;
 	cursor: pointer;
+	transition: color 0.15s;
 }
 
-.carousel__button:hover:not(:disabled),
+.carousel__button:hover:not(:disabled) {
+	color: var(--accent);
+}
+
 .carousel__button:focus-visible {
-	background: var(--accent-soft);
+	outline: 1px solid var(--accent);
+	outline-offset: 2px;
 }
 
 .carousel__button:disabled {
-	border-color: var(--border);
-	color: var(--muted);
+	color: var(--border);
 	cursor: default;
 }
 
+/* Small solid dots: light gray, the current one in the text color. */
 .carousel__dots {
 	display: flex;
-	gap: 6px;
+	align-items: center;
+	gap: 8px;
 }
 
 .carousel__dot {
-	width: 10px;
-	height: 10px;
+	width: 7px;
+	height: 7px;
 	padding: 0;
-	border: 1px solid var(--accent);
+	border: 0;
 	border-radius: 50%;
-	background: var(--surface);
+	background: var(--border);
 	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.carousel__dot:hover {
+	background: var(--muted);
 }
 
 .carousel__dot[aria-current="true"] {
-	background: var(--accent);
+	background: var(--ink);
+}
+
+.carousel__dot:focus-visible {
+	outline: 1px solid var(--accent);
+	outline-offset: 2px;
 }
 
 .carousel__counter {
-	min-width: 3.5em;
+	min-width: 3em;
 	color: var(--muted);
 	font-size: var(--font-size-note);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.08em;
 	text-align: center;
 }
 
