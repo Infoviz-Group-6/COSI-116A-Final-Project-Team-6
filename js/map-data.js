@@ -83,11 +83,13 @@
 
   // Fill color for the same power bins, light to dark in one hue, so size
   // and color both show the bin. Zero-power facilities stay hollow (white).
-  // Keep in sync with the legend swatches in styles/map-layout.css.
+  // Colors are --facility-0…3 in styles/palette.css, which the capacity
+  // legend (map-layout.css / map.css) also uses, so the two always match.
   map.circleColor = power => {
-    if (power === 0) return "#ffffff";
-    if (power < 200) return "#efdcc0";
-    if (power <= 800) return "#cf9f6e";
-    return "#8a5d40";
+    const theme = window.Team6Theme;
+    if (power === 0) return theme.color("--facility-0");
+    if (power < 200) return theme.color("--facility-1");
+    if (power <= 800) return theme.color("--facility-2");
+    return theme.color("--facility-3");
   };
 })();

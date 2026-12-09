@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team 6: AI Development and Infrastructure, COSI 116A F26</title>
+  <title>Project Team 6: AI Development and Infrastructure, COSI 116A F26</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
   <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg">
@@ -18,7 +18,7 @@
   <header class="project-header">
     <div class="project-header__content">
       <p class="project-eyebrow">COSI 116A · Information Visualization · Fall 2026</p>
-      <h1>AI Development and Infrastructure</h1>
+      <h1>Project Team 6: AI Development and Infrastructure, COSI 116A F26</h1>
       <p class="project-team">Team 6: Grant Shubin, Kiya Gedamu, Charlize Villanueva, and Mashequr Khan</p>
       <p class="project-course-note">
         Project-long course project for
@@ -238,6 +238,84 @@
     <section class="content-column project-writeup-section" aria-labelledby="visualization-explanation-heading">
       <h2 id="visualization-explanation-heading">Visualization Explanation</h2>
       <p><em>Placeholder: add screenshots, design reasoning, a short interface walkthrough, and links to any presentation slides.</em></p>
+
+      <!-- Presentation slide carousel: same component as the design sketches
+           (js/carousel.js, styles/carousel.css). Slide images in images/slides/
+           were rendered from files/presentation-slides.pdf with pdftoppm. -->
+      <div class="carousel" data-carousel data-carousel-item="slide" role="region" aria-roledescription="carousel" aria-label="Presentation slides" tabindex="0">
+        <ul class="carousel__track">
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="1 of 7">
+            <figure>
+              <a href="images/slides/slide-1.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-1.jpg" loading="lazy"
+                  alt="Title slide: Project Team 6: AI Model Development, Design Study. COSI 116A, Professor Dylan Cashman, Brandeis University. Grant Shubin, Charlize Villanueva, Kiya Gedamu, Mashequr Khan.">
+              </a>
+              <figcaption>Slide 1: Title</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="2 of 7">
+            <figure>
+              <a href="images/slides/slide-2.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-2.jpg" loading="lazy"
+                  alt="Why this topic: AI growth depends on data centers and electricity. Why closer to home: national statistics feel distant. The project: an interactive U.S. map of 77 major AI data centers with state comparisons, Claude usage and model releases. Beside it, four small U.S. maps of population density, electricity use, poverty rate and AI usage.">
+              </a>
+              <figcaption>Slide 2: Problem statement</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="3 of 7">
+            <figure>
+              <a href="images/slides/slide-3.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-3.jpg" loading="lazy"
+                  alt="Datasets: Epoch AI data centers, EIA electricity, Census demographics, Anthropic Economic Index, and Epoch AI notable models, each with how it was processed.">
+              </a>
+              <figcaption>Slide 3: Datasets</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="4 of 7">
+            <figure>
+              <a href="images/slides/slide-4.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-4.jpg" loading="lazy"
+                  alt="Interview results with Team 5: uses AI daily, not worried, unsure of development, jobs, and data centers. These shaped the design: Claude usage, poverty layer and model timeline, with Discover as the high-level task.">
+              </a>
+              <figcaption>Slide 4: Interview results</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 7">
+            <figure>
+              <a href="images/slides/slide-5.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-5.jpg" loading="lazy"
+                  alt="Initial sketches: a hand-drawn map of AI data centers sized by IT power, a Claude usage map with a treemap and a tilegram idea, and model-release lanes with line charts.">
+              </a>
+              <figcaption>Slide 5: Initial sketches</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="6 of 7">
+            <figure>
+              <a href="images/slides/slide-6.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-6.jpg" loading="lazy"
+                  alt="Final sketches: the main map with city search and zoom view, the filter view with a state choropleth, and the Claude usage tilegram with a scatter plot, treemap and pie chart.">
+              </a>
+              <figcaption>Slide 6: Final sketches</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="7 of 7">
+            <figure>
+              <a href="images/slides/slide-7.jpg" target="_blank" rel="noopener">
+                <img src="images/slides/slide-7.jpg" loading="lazy"
+                  alt="Closing slide: Thanks! Any questions?">
+              </a>
+              <figcaption>Slide 7: Thanks</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__button" data-carousel-prev aria-label="Previous slide">&larr;</button>
+          <div class="carousel__dots" role="group" aria-label="Choose a slide"></div>
+          <span class="carousel__counter" aria-live="polite"></span>
+          <button type="button" class="carousel__button" data-carousel-next aria-label="Next slide">&rarr;</button>
+        </div>
+      </div>
+      <p class="slides-download"><a href="files/presentation-slides.pdf" target="_blank" rel="noopener">Open the slides as a PDF</a></p>
     </section>
 
     <!-- Data Analysis -->
@@ -305,6 +383,20 @@
     <!-- Task Analysis -->
     <section class="content-column project-writeup-section" aria-labelledby="task-analysis-heading">
       <h2 id="task-analysis-heading">Task Analysis</h2>
+      <h3>Task summary</h3>
+      <p>The table below summarizes how each domain task maps to an abstract visualization task and to the part of the interface that supports it. All of them sit under the high-level <strong>Discover</strong> task described below.</p>
+      <table>
+        <thead>
+          <tr><th>Domain task</th><th>Abstract task</th><th>Supported by</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Find the listed AI data center closest to my city</td><td>Locate / look up</td><td>City search: zooms to the city, highlights the closest facility, and shows the distance</td></tr>
+          <tr><td>See how data-center capacity changed over time</td><td>Discover trends</td><td>Year slider; circle size and color show each facility's estimated IT power</td></tr>
+          <tr><td>Compare state context (population density, electricity use, poverty, Claude usage)</td><td>Compare / identify extremes</td><td>State-color layers, one at a time, and the side-by-side small multiples</td></tr>
+          <tr><td>See what people in a state use Claude for</td><td>Summarize / explore</td><td>Usage Percentage layer: clicking a state opens its topic treemap</td></tr>
+          <tr><td>Compare developers' model releases over time</td><td>Compare / discover trends</td><td>Developer lanes with zoom and selection, linked to annual model-count and IT-capacity charts</td></tr>
+        </tbody>
+      </table>
       <p>Our intended audience is members of the public who want to understand where major AI data centers are located, including how close listed facilities are to their own communities. The high-level task is <strong>Discover</strong>: explore the data, find patterns, and follow up on questions that arise without assuming that the measures are causally connected.</p>
       <p>On the map, users can search for a city, identify the closest listed data center, and inspect its estimated IT capacity. The year slider changes which facility records appear. State-color controls let users explore population density, electricity use per person, poverty, or Claude usage. When Claude usage is selected, choosing a state opens a treemap of reported artifact topics for that state.</p>
       <p>The model-release section supports a different discovery task. Users can scan developer lanes over time, zoom into crowded periods, and select individual releases or groups of releases. The selection links to annual charts of notable-model counts and estimated IT capacity at associated U.S. sites. This section stays separate from the map because model releases are organized by developer and year rather than by a geographic location that can be matched to a map point.</p>
@@ -315,6 +407,73 @@
     <section class="content-column project-writeup-section" aria-labelledby="design-process-heading">
       <h2 id="design-process-heading">Design Process</h2>
       <p>We started by creating initial sketches to decide how the different datasets could be visualized together. We chose the US map as the main view, with circles representing data centers and their sizes showing estimated IT power. We also included a year slider to show changes over time, along with state-level comparisons and additional charts for Claude usage and AI model releases.</p>
+
+      <!-- Design sketch carousel: plain HTML + CSS scroll-snap, driven by
+           js/carousel.js (no libraries). Images live in images/design-process/. -->
+      <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Design sketches" tabindex="0">
+        <ul class="carousel__track">
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="1 of 6">
+            <figure>
+              <a href="images/design-process/01-mashequr-data-center-map.png" target="_blank" rel="noopener">
+                <img src="images/design-process/01-mashequr-data-center-map.png" loading="lazy"
+                  alt="Hand-drawn US map of AI data centers, each a colored circle sized by estimated IT power and colored by owner, with an owner color key and a circle-size legend.">
+              </a>
+              <figcaption>Early sketch (Mashequr): AI data centers sized by estimated IT power and colored by owner.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="2 of 6">
+            <figure>
+              <a href="images/design-process/02-grant-claude-usage-sketch.jpg" target="_blank" rel="noopener">
+                <img src="images/design-process/02-grant-claude-usage-sketch.jpg" loading="lazy"
+                  alt="Notebook sketch: a US map of Claude usage per capita that clicks through to a treemap of top uses and a pie chart of use cases, with notes comparing a tilegram to a cartogram.">
+              </a>
+              <figcaption>Early sketch (Grant): Claude usage per capita by state, clicking into a treemap of top uses and a use-case pie chart; we weighed a tilegram against a cartogram.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="3 of 6">
+            <figure>
+              <a href="images/design-process/03-kiya-model-release-sketch.jpg" target="_blank" rel="noopener">
+                <img src="images/design-process/03-kiya-model-release-sketch.jpg" loading="lazy"
+                  alt="Sketch of model releases as dots on one horizontal lane per developer (OpenAI, Google, Alibaba, Anthropic, Microsoft) from 2014 to 2026, with two line charts of releases per year.">
+              </a>
+              <figcaption>Early sketch (Kiya): model releases as one lane per developer, with release-count trends over time.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="4 of 6">
+            <figure>
+              <a href="images/design-process/04-interactive-map-main-zoom.png" target="_blank" rel="noopener">
+                <img src="images/design-process/04-interactive-map-main-zoom.png" loading="lazy"
+                  alt="Design mockup with two views: the main US map with data-center circles, a tooltip, filter toggles, a capacity legend and a 2023-to-today slider; and a zoom view of Richmond, VA showing the distance to the closest data center.">
+              </a>
+              <figcaption>Refined design (Charlize): the main map (zoom, tooltips, year slider, filter toggles) and the city-search zoom view showing the distance to the nearest data center.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 6">
+            <figure>
+              <a href="images/design-process/05-interactive-map-filter-view.png" target="_blank" rel="noopener">
+                <img src="images/design-process/05-interactive-map-filter-view.png" loading="lazy"
+                  alt="Design mockup of the filter view: states shaded by electricity use as a choropleth beneath the data-center circles, with the electricity filter toggled on.">
+              </a>
+              <figcaption>Refined design (Charlize): filter view, with one state-level choropleth layer at a time under the data-center circles.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="6 of 6">
+            <figure>
+              <a href="images/design-process/06-claude-usage-dashboard.png" target="_blank" rel="noopener">
+                <img src="images/design-process/06-claude-usage-dashboard.png" loading="lazy"
+                  alt="Design mockup of the Claude usage views: a hexagon tilegram of usage per capita, a linked scatter plot, a treemap of chat topics, a list of selected states and a use-case pie chart.">
+              </a>
+              <figcaption>Refined design (Grant): Claude usage tilegram linked to a scatter plot, topic treemap, selected-states list and use-case pie chart.</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__button" data-carousel-prev aria-label="Previous sketch">&larr;</button>
+          <div class="carousel__dots" role="group" aria-label="Choose a sketch"></div>
+          <span class="carousel__counter" aria-live="polite"></span>
+          <button type="button" class="carousel__button" data-carousel-next aria-label="Next sketch">&rarr;</button>
+        </div>
+      </div>
       <p>Throughout the project, we made several changes to improve the visualization. We expanded the data center location coverage from 34 to 77 facilities, adjusted the map controls to avoid overlapping with states, and added tooltips, legends, and interactive features to make the data easier to explore. We also kept the different views connected so users could compare information without having to navigate between separate pages.</p>
     </section>
 
@@ -343,6 +502,7 @@
   <script src="lib/d3.v7/d3.v7.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
   <script src="js/app-state.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/map-data.js"></script>
   <script src="js/map-zoom.js"></script>
   <script src="js/map-scale-bar.js"></script>
@@ -362,6 +522,7 @@
   <script src="js/details.js"></script>
   <script src="js/treemap.js"></script>
   <script src="js/city-search.js"></script>
+  <script src="js/carousel.js"></script>
   <script src="js/visualization.js"></script>
   
 </body>

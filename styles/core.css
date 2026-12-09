@@ -25,7 +25,14 @@ h1, h2, h3 {
   height: 100%;
 }
 
-/* Fork on GitHub ribbon via https://codepo8.github.io/css-fork-on-github-ribbon/# */  
+/* Fork on GitHub ribbon via https://codepo8.github.io/css-fork-on-github-ribbon/# */
+/* The site sets border-box globally (project.css); this ribbon's offsets
+   assume content-box (200px + 40px padding each side = 280px band).
+   Without this it sat off-center and its label was clipped. */
+#forkongithub,
+#forkongithub a{
+	box-sizing:content-box;
+}
 #forkongithub a{
 	background:#00F;
 	color:#fff;
@@ -33,6 +40,7 @@ h1, h2, h3 {
 	font-family:arial,sans-serif;
 	text-align:center;
 	font-weight:bold;
+	white-space:nowrap;
 	padding:5px 40px;
 	font-size:1rem;
 	line-height:1.4rem;

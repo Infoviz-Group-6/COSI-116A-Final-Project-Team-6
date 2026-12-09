@@ -12,7 +12,8 @@
     tile = d3.treemapSquarify,
     paddingInner = 2,
     paddingOuter = 2,
-    colors = d3.schemeTableau10
+    // Topic colors: --treemap-1…10 in styles/palette.css (Tableau 10).
+    colors = window.Team6Theme.colors("--treemap", 10)
   } = {}) {
     const filteredData = selectedState === "USA"
       ? data
@@ -57,7 +58,7 @@
       .attr("y", titleHeight / 2 + 6)
       .attr("font-size", "18px")
       .attr("font-weight", "bold")
-      .attr("fill", "#111")
+      .attr("class", "treemap-title") // color from styles/treemap.css
       .text(`${selectedState} — Artifact Breakdown`);
 
     // Tiny shares show as "<0.1%" rather than a misleading "0.0%".

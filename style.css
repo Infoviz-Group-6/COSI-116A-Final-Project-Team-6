@@ -1,5 +1,6 @@
 /* Modular stylesheet entry point. Import order preserves the original cascade. */
 @import url("styles/core.css");
+@import url("styles/palette.css");
 @import url("styles/project.css");
 @import url("styles/dashboard.css");
 @import url("styles/workspace.css");
@@ -13,3 +14,4 @@
 @import url("styles/treemap.css");
 @import url("styles/map.css");
 @import url("styles/small-multiples.css");
+@import url("styles/carousel.css");

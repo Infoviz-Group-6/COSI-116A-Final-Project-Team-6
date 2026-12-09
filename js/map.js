@@ -40,8 +40,8 @@
           .data(states.features)
           .join("path")
           .attr("d", path)
-          .attr("fill", "#e8eef5")
-          .attr("stroke", "#8798ae")
+          .attr("fill", window.Team6Theme.color("--state-fill"))     // styles/palette.css
+          .attr("stroke", window.Team6Theme.color("--state-stroke"))
           .attr("stroke-width", 0.8);
 
         const tooltip = map.createTooltip(container);
@@ -164,7 +164,6 @@
           facilityLayer.applySelection(state);
         });
 
-        console.log(`Loaded ${centers.length} geocoded US data centers`);
       } catch (error) {
         console.error("Map error:", error);
         container.append("p").text("Could not load map data.");

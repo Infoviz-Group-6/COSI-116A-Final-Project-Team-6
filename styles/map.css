@@ -48,7 +48,7 @@
 .capacity-circle--zero {
   width: 10px;
   height: 10px;
-  background: #ffffff;
+  background: var(--facility-0); /* palette.css */
 }
 
 .legend-note {
@@ -69,6 +69,15 @@
   stroke: #0b1a33;
   stroke-width: 4;
   outline: none;
+}
+
+/* Right after a click spreads a stack open (js/map-facilities.js), mute the
+   stale hover/focus outline on the circle that glided away; cleared on the
+   next mouse movement. A selected (pink) circle still wins below. */
+.data-center-layer.is-spreading circle:hover,
+.data-center-layer.is-spreading circle:focus-visible {
+  stroke: #263348;
+  stroke-width: 2;
 }
 
 /* City search: closest data-center highlight */

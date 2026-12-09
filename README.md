@@ -53,9 +53,10 @@ py scripts/build_electricity_per_capita.py
 py scripts/build_poverty_rate.py
 py scripts/geocode_epoch.py
 py scripts/merge_epoch_locations.py
+py scripts/build_anthropic_usage.py
 ```
 
-Build population density before electricity and poverty, since those scripts use its state names and population values. The geocoding script queries the U.S. Census Geocoder. Some source files needed to reproduce every output are not in the repository; `data/README.md` identifies them, including the large Census population file and the GeoJSON used by the location-merge script. The Claude tables were prepared from the raw Anthropic CSV without a rebuild script.
+Build population density before electricity and poverty, since those scripts use its state names and population values. The geocoding script queries the U.S. Census Geocoder. Some source files needed to reproduce every output are not in the repository; `data/README.md` identifies them, including the large Census population file and the GeoJSON used by the location-merge script. The Claude usage tables come from `scripts/build_anthropic_usage.py`, which sums each state's two monthly usage shares and lists its chat-artifact shares by month.
 
 ## Repository layout
 

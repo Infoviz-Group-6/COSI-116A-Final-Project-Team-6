@@ -97,7 +97,7 @@
       ].join(" ");
       const references = [{
         name: "All tracked facilities",
-        color: "#7a8795",
+        color: window.Team6Theme.color("--trend-all-facilities"),
         style: "reference",
         values: totalCapacityValuesFor(years)
       }];
@@ -105,7 +105,7 @@
         const selectedValues = selectedTotalCapacityValuesFor(selectedCompanyKeys, years);
         references.unshift({
           name: "Selected facilities total",
-          color: "#172b4d",
+          color: window.Team6Theme.color("--trend-selected-total"),
           style: "selected-total",
           values: selectedValues
         });

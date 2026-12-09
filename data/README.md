@@ -32,7 +32,7 @@ Run every script from the repository root, for example `python scripts/build_pop
 | `state-poverty-rate.csv` | `scripts/build_poverty_rate.py` (needs `state-population-density.csv` first) |
 | `epoch-us-geocoded.csv`, `epoch-us-unmatched.csv` | `scripts/geocode_epoch.py` |
 | `epoch-us-locations-expanded.csv`, `epoch-us-still-unmatched.csv` | `scripts/merge_epoch_locations.py` (also needs `raw/research/nrg-data-centers.geojson`, which isn't in the repo) |
-| `Anthropic-State-Artifacts.csv`, `Anthropic-Usage-pct-aggregated.csv` | Made by hand from `raw/Anthropic-Data-Filtered-US.csv` (no script) |
+| `Anthropic-State-Artifacts.csv`, `Anthropic-Usage-pct-aggregated.csv` | `scripts/build_anthropic_usage.py` (from `raw/Anthropic-Data-Filtered-US.csv`) |
 
 *Do not commit personally identifying or confidential data!*
 If you do, it is a pain to remove later and it may already have been crawled by other sources. [Here is how to remove it](https://help.github.com/en/github/authenticating-to-github/removing-sensitive-data-from-a-repository).
