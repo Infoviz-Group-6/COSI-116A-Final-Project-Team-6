@@ -22,7 +22,7 @@
   border-radius: 2px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   white-space: pre-line;
-  font-size: var(--font-size-note);
+  font-size: var(--viz-note-size);
   line-height: 1.4;
   text-align: left;
 }
@@ -104,7 +104,7 @@ svg .state-layer path.is-selected,
    in screen pixels because the group is counter-scaled against the zoom. */
 .search-distance-label__text {
   fill: #d1495b;
-  font-size: 14px;
+  font-size: var(--viz-label-size);
   font-weight: var(--font-weight-bold);
   paint-order: stroke;
   stroke: #ffffff;
@@ -163,7 +163,7 @@ svg .state-layer path.is-selected,
 
 .map-source-note {
   margin: 10px 0 0;
-  font-size: var(--font-size-label);
+	font-size: var(--viz-note-size);
   color: var(--muted);
   line-height: 1.5;
 }
