@@ -532,7 +532,7 @@
     <!-- Design Process -->
     <section class="content-column project-writeup-section" aria-labelledby="design-process-heading">
       <h2 id="design-process-heading">Design Process</h2>
-      <p>We started by creating initial sketches to decide how the different datasets could be visualized together. We chose the US map as the main view, with circles representing data centers and their sizes showing estimated IT power. We also included a year slider to show changes over time, along with state-level comparisons and additional charts for Claude usage and AI model releases.</p>
+      <p>We started by creating initial sketches to figure out how the different datasets could be visualized together. We decided to use the US map as the main view, with circles representing data centers and their sizes showing estimated IT power. We also included a year slider to show how data centers developed over time, along with different state-level comparisons such as electricity usage, population density, poverty rates, and Claude usage.</p>
 
       <!-- Design sketch carousel: plain HTML + CSS scroll-snap, driven by
            js/carousel.js (no libraries). Images live in images/design-process/. -->
@@ -600,7 +600,8 @@
           <button type="button" class="carousel__button" data-carousel-next aria-label="Next sketch">&rarr;</button>
         </div>
       </div>
-      <p>Throughout the project, we made several changes to improve the visualization. We expanded the data center location coverage from 34 to 77 facilities, adjusted the map controls to avoid overlapping with states, and added tooltips, legends, and interactive features to make the data easier to explore. We also kept the different views connected so users could compare information without having to navigate between separate pages.</p>
+      <p>We wanted to keep the dashboard simple and easy to navigate while still allowing users to explore the data in different ways. For example, users can search for a city, zoom into specific locations, and find the closest listed data center. We also added hover tooltips to display additional information without overcrowding the map. Other visualizations, including charts for Claude usage and AI model releases, provide more context alongside the main map.</p>
+      <p>Throughout the project, we made several changes as we implemented and tested different features. Initially, only 34 of the 77 listed US data centers could be mapped, so we collected additional coordinates from NRG Map to include the remaining facilities. We also adjusted the zoom controls because they were covering part of the map, and improved the legends and tooltips to make the information clearer. Overall, we tried to keep the different views connected and the interactions straightforward, allowing users to explore and compare the datasets without having to navigate between separate pages.</p>
     </section>
 
 
