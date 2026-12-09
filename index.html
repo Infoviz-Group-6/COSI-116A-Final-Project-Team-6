@@ -239,6 +239,121 @@
       <h2 id="visualization-explanation-heading">Visualization Explanation</h2>
       <p><em>Placeholder: add screenshots, design reasoning, a short interface walkthrough, and links to any presentation slides.</em></p>
 
+      <!-- UI walk-through. Screenshots are PNGs captured from the running site
+           (images/walkthrough/). Each step: figure, then "How to use it" and
+           "Why we designed it this way" — replace every Placeholder paragraph. -->
+      <h3>UI walk-through</h3>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/01-overview.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/01-overview.png" loading="lazy" width="1296" height="877"
+              alt="The full map view: city search at the top, state-context filters on the left, a U.S. map with data-center circles sized by estimated IT power, the IT-power legend on the right, and the year slider set to 2026 below the map.">
+          </a>
+          <figcaption>The default view: 77 data centers as circles sized by estimated IT power, with the year slider below.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>1. Get the overview</h4>
+          <p><em>Placeholder (how to use it): what one circle is; the four power groups in the legend; hollow circles mean zero estimated IT power; dragging the slider shows each facility's latest record for that year.</em></p>
+          <p><em>Placeholder (why we designed it this way): why size encodes IT power (a magnitude channel; cite Cleveland &amp; McGill, 1984); why a map is the main view (the data is spatial); overview first (cite Shneiderman, 1996).</em></p>
+        </div>
+      </div>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/02-details-tooltip.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/02-details-tooltip.png" loading="lazy" width="856" height="538"
+              alt="The map with the cursor over the largest circle in Indiana; a tooltip reads Anthropic-Amazon New Carlisle, Owner: Amazon, Estimated IT power: 1,037 MW, Record date: 2026-10-19.">
+          </a>
+          <figcaption>Hovering a circle opens its tooltip: name, owner, estimated IT power and record date.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>2. Hover for details</h4>
+          <p><em>Placeholder (how to use it): which fields the tooltip shows; that states show their value on hover when a color layer is on.</em></p>
+          <p><em>Placeholder (why we designed it this way): details-on-demand keeps the map uncluttered (cite Shneiderman, 1996); why name and owner come first.</em></p>
+        </div>
+      </div>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/03-city-search.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/03-city-search.png" loading="lazy" width="1079" height="744"
+              alt="After searching Richmond, VA: the map is zoomed to Virginia, the closest facility is highlighted in red with a 7 mi label, and the status line reads Closest data center to Richmond, VA: QTS Richmond 1, about 7 miles away.">
+          </a>
+          <figcaption>Searching “Richmond, VA” zooms the map and names the closest listed data center, about 7 miles away.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>3. Find your city</h4>
+          <p><em>Placeholder (how to use it): type a city, pick a suggestion, read the distance line; Reset returns to the full map.</em></p>
+          <p><em>Placeholder (why we designed it this way): ties to the “find the data center closest to me” task in the Task Analysis table and the “closer to home” motivation; why zoom plus a distance readout instead of a list.</em></p>
+        </div>
+      </div>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/04-state-color-layer.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/04-state-color-layer.png" loading="lazy" width="1296" height="1038"
+              alt="The Electricity usage layer turned on: states shaded from pale yellow to dark brown by electricity use per person, data-center circles on top, and a State color legend with four classes from under 9.6 to over 15.7 MWh per person.">
+          </a>
+          <figcaption>The Electricity usage layer: states shaded by MWh per person, with the data-center circles kept on top.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>4. Color the states</h4>
+          <p><em>Placeholder (how to use it): the four layer buttons, one at a time; reading the State color legend and its notes (e.g. 2026 is an estimate).</em></p>
+          <p><em>Placeholder (why we designed it this way): why a sequential, light-to-dark scheme for ordered values (cite Harrower &amp; Brewer, 2003); why the same four breaks for every year (a color change means a real change); why only one layer at a time.</em></p>
+        </div>
+      </div>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/05-compare-layers.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/05-compare-layers.png" loading="lazy" width="872" height="343"
+              alt="Four small U.S. maps side by side: population density in green, electricity use in yellow and brown (outlined as the active layer), poverty rate in red, and Claude usage percentage in purple, each with its own four-class legend.">
+          </a>
+          <figcaption>“Compare all four layers” shows every state layer side by side; the outlined map is the layer on the main map.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>5. Compare all four layers</h4>
+          <p><em>Placeholder (how to use it): open the comparison; hovering a state highlights it on every map.</em></p>
+          <p><em>Placeholder (why we designed it this way): juxtaposed small multiples vs. toggling between layers (cite Munzner, 2014); the same map shapes in each panel keep encodings consistent; linked hover (cite Roberts, 2007).</em></p>
+        </div>
+      </div>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/06-claude-treemap.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/06-claude-treemap.png" loading="lazy" width="1296" height="881"
+              alt="A treemap titled What topics were Claude chats about in California, with rectangles sized by share: Explanation or Answer 19.9 percent, Advice or Recommendation 15.5 percent, Document or Report 14.7 percent, and many smaller topics.">
+          </a>
+          <figcaption>With the Usage Percentage layer on, clicking California opens a treemap of its Claude topics.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>6. See what a state uses Claude for</h4>
+          <p><em>Placeholder (how to use it): turn on Usage Percentage, click a state, hover a rectangle for its share.</em></p>
+          <p><em>Placeholder (why we designed it this way): the map click drives the treemap (linking); why a treemap for part-to-whole shares; why categorical colors for unordered topics.</em></p>
+        </div>
+      </div>
+
+      <div class="walkthrough-step">
+        <figure class="walkthrough-figure">
+          <a href="images/walkthrough/07-model-lanes-linked.png" target="_blank" rel="noopener">
+            <img src="images/walkthrough/07-model-lanes-linked.png" loading="lazy" width="1296" height="1103"
+              alt="Developer release lanes for Amazon, Anthropic, Google, Meta, Microsoft, OpenAI and xAI from 2007 to 2026, with a pink brush rectangle selecting releases from 2023 onward; below, two line charts of model releases per year and estimated IT capacity highlight the selected years.">
+          </a>
+          <figcaption>Brushing 2023–2026 in the developer lanes highlights those releases in both trend charts below.</figcaption>
+        </figure>
+        <div class="walkthrough-text">
+          <h4>7. Brush model releases</h4>
+          <p><em>Placeholder (how to use it): expand model releases; drag a box or click a lane to select; scroll to zoom dates; Reset view and Clear selections.</em></p>
+          <p><em>Placeholder (why we designed it this way): brushing and linking between the lanes and both charts (cite Becker &amp; Cleveland, 1987); the same developer colors in every view; the charts show timing, not cause.</em></p>
+        </div>
+      </div>
+
+      <h3>Design justifications</h3>
+      <p><em>Placeholder: choices that span every view — the color strategy (sequential for ordered state values, categorical for developers and topics), consistent encodings across views, and Discover as the high-level task (cite Brehmer &amp; Munzner, 2013). Course theory to draw on: expressiveness and effectiveness (cite Mackinlay, 1986) and what–why–how (cite Munzner, 2014). Point to the Design Process section for how the design changed. This section needs 200+ words.</em></p>
+
+      <h3>Presentation slides</h3>
+
       <!-- Presentation slide carousel: same component as the design sketches
            (js/carousel.js, styles/carousel.css). Slide images in images/slides/
            were rendered from files/presentation-slides.pdf with pdftoppm. -->
@@ -495,6 +610,26 @@
         <li><strong>Maps and search.</strong> The state boundaries come from <a href="https://github.com/topojson/us-atlas#file-reference">U.S. Atlas</a>, based on Census Bureau boundaries. Facility coordinates came from the <a href="https://geocoding.geo.census.gov/">U.S. Census Geocoder</a> and <a href="https://app.nrgmap.com/about/data-licenses">NRG Map</a>. City lookup uses <a href="https://nominatim.org/release-docs/latest/api/Overview/">Nominatim</a>, and city suggestions use <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo geocoding</a> with GeoNames data. NRG Map and Nominatim use data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
         <li><strong>Code and design.</strong> We used <a href="https://d3js.org/">D3.js</a> for the visualizations and <a href="https://github.com/topojson/topojson-client">TopoJSON Client</a> for the state boundaries. The site builds on the <a href="references/">course project template</a> and uses <a href="https://codepo8.github.io/css-fork-on-github-ribbon/">Chris Heilmann’s GitHub ribbon</a> and <a href="https://fonts.google.com/specimen/EB+Garamond">EB Garamond</a> from Google Fonts.</li>
         <li><strong>AI tools.</strong> ChatGPT and Claude were used for data exploration and debugging.</li>
+      </ul>
+    </section>
+
+    <!-- References: sources cited in the write-up (5+ academic sources required).
+         Every DOI entry was checked on Crossref; the AI Index entry was checked
+         on its Stanford HAI page, which names no authors. Remove any source the
+         text does not end up citing. -->
+    <section class="content-column project-writeup-section" aria-labelledby="references-heading">
+      <h2 id="references-heading">References</h2>
+      <ul class="reference-list">
+        <li>Becker, R. A., &amp; Cleveland, W. S. (1987). Brushing scatterplots. <em>Technometrics, 29</em>(2), 127–142. <a href="https://doi.org/10.1080/00401706.1987.10488204">https://doi.org/10.1080/00401706.1987.10488204</a></li>
+        <li>Brehmer, M., &amp; Munzner, T. (2013). A multi-level typology of abstract visualization tasks. <em>IEEE Transactions on Visualization and Computer Graphics, 19</em>(12), 2376–2385. <a href="https://doi.org/10.1109/TVCG.2013.124">https://doi.org/10.1109/TVCG.2013.124</a></li>
+        <li>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association, 79</em>(387), 531–554. <a href="https://doi.org/10.1080/01621459.1984.10478080">https://doi.org/10.1080/01621459.1984.10478080</a></li>
+        <li>Harrower, M., &amp; Brewer, C. A. (2003). ColorBrewer.org: An online tool for selecting colour schemes for maps. <em>The Cartographic Journal, 40</em>(1), 27–37. <a href="https://doi.org/10.1179/000870403235002042">https://doi.org/10.1179/000870403235002042</a></li>
+        <li>Mackinlay, J. (1986). Automating the design of graphical presentations of relational information. <em>ACM Transactions on Graphics, 5</em>(2), 110–141. <a href="https://doi.org/10.1145/22949.22950">https://doi.org/10.1145/22949.22950</a></li>
+        <li>Munzner, T. (2014). <em>Visualization analysis and design</em>. CRC Press. <a href="https://doi.org/10.1201/b17511">https://doi.org/10.1201/b17511</a></li>
+        <li>Roberts, J. C. (2007). State of the art: Coordinated &amp; multiple views in exploratory visualization. In <em>Fifth International Conference on Coordinated and Multiple Views in Exploratory Visualization (CMV 2007)</em> (pp. 61–71). IEEE. <a href="https://doi.org/10.1109/CMV.2007.20">https://doi.org/10.1109/CMV.2007.20</a></li>
+        <li>Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. In <em>Proceedings 1996 IEEE Symposium on Visual Languages</em> (pp. 336–343). IEEE. <a href="https://doi.org/10.1109/VL.1996.545307">https://doi.org/10.1109/VL.1996.545307</a></li>
+        <li>Stanford Institute for Human-Centered Artificial Intelligence. (2026). <em>The 2026 AI index report</em>. Stanford University. <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">https://hai.stanford.edu/ai-index/2026-ai-index-report</a></li>
+        <li>Syeda, U. H., Murali, P., Roe, L., Berkey, B., &amp; Borkin, M. A. (2020). Design study “lite” methodology: Expediting design studies and enabling the synergy of visualization pedagogy and social good. In <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em> (pp. 1–13). ACM. <a href="https://doi.org/10.1145/3313831.3376829">https://doi.org/10.1145/3313831.3376829</a></li>
       </ul>
     </section>
   </main>
