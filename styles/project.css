@@ -202,6 +202,113 @@
 	font-weight: var(--font-weight-bold);
 }
 
+/* UI walk-through (Visualization Explanation): screenshot and text side by
+   side, swapping sides on every other step; stacked on narrow screens. */
+.walkthrough-step {
+	display: grid;
+	grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+	grid-template-areas: "figure text";
+	gap: 32px;
+	align-items: center;
+	margin: 0;
+	padding: 36px 0;
+}
+
+.walkthrough-step + .walkthrough-step {
+	border-top: 1px solid var(--border);
+}
+
+.walkthrough-step:nth-of-type(even) {
+	grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+	grid-template-areas: "text figure";
+}
+
+/* A step with two screenshots stacks them in the figure column. */
+.walkthrough-step > .walkthrough-figures {
+	grid-area: figure;
+	display: grid;
+	gap: 20px;
+}
+
+.walkthrough-step > .walkthrough-figure {
+	grid-area: figure;
+}
+
+.walkthrough-step > .walkthrough-text {
+	grid-area: text;
+}
+
+/* Sub-headings after the walk-through get the same divider rhythm. */
+.walkthrough-step + h3,
+.walkthrough-step ~ h3 {
+	margin-top: 0;
+	padding-top: 32px;
+	border-top: 1px solid var(--border);
+}
+
+.walkthrough-step ~ h3 ~ h3 {
+	margin-top: 32px;
+}
+
+.walkthrough-text > :last-child {
+	margin-bottom: 0;
+}
+
+.project-writeup-section h4 {
+	margin: 0 0 10px;
+	font-size: 1.15rem;
+	color: var(--ink);
+}
+
+.walkthrough-figure {
+	margin: 0;
+}
+
+.walkthrough-figure a {
+	display: block;
+}
+
+.walkthrough-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--border);
+}
+
+.walkthrough-figure figcaption {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: var(--font-size-note);
+	line-height: 1.45;
+}
+
+.walkthrough-figure a:hover img,
+.walkthrough-figure a:focus-visible img {
+	border-color: var(--muted);
+}
+
+@media (max-width: 720px) {
+	.walkthrough-step,
+	.walkthrough-step:nth-of-type(even) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "text" "figure";
+		gap: 14px;
+		padding: 28px 0;
+	}
+}
+
+/* References: APA-style hanging indent, no bullets */
+.project-writeup-section .reference-list {
+	padding-left: 0;
+	list-style: none;
+}
+
+.reference-list li {
+	padding-left: 2em;
+	text-indent: -2em;
+	overflow-wrap: anywhere;
+}
+
 /* PDF link under the presentation slide carousel */
 .project-writeup-section .slides-download {
 	margin-top: 0;
