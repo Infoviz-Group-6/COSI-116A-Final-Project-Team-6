@@ -50,20 +50,12 @@
 	align-items: start;
 }
 
-/* Right side of the header: course-template link and GitHub repo link,
-   stacked. (The repo link replaces the old "Fork me on GitHub" ribbon.) */
-.project-header__content > .header-links {
+.project-header__content > .reference-link {
 	grid-column: 2;
 	grid-row: 1 / span 3;
 	align-self: center;
 	justify-self: end;
 	max-width: 260px;
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
-
-.header-links .reference-link {
 	margin-top: 0;
 	font-size: var(--font-size-control);
 	line-height: 1.35;

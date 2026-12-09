@@ -14,6 +14,7 @@
 
 <!--Header -->
 <body>
+  <div id="forkongithub"><a href="https://github.com/Infoviz-Group-6/COSI-116A-Final-Project-Team-6">Fork me on GitHub</a></div>
   <header class="project-header">
     <div class="project-header__content">
       <p class="project-eyebrow">COSI 116A · Information Visualization · Fall 2026</p>
@@ -25,11 +26,7 @@
         taught by <a href="https://cs.brandeis.edu/~dylan/" target="_blank" rel="noopener noreferrer">Prof. Dylan Cashman</a>
         at <a href="https://cs.brandeis.edu/" target="_blank" rel="noopener noreferrer">Brandeis University</a>.
       </p>
-      <div class="header-links">
-        <a class="reference-link" href="references/">View the original course template and sample visualization</a>
-        <a class="reference-link" href="https://github.com/Infoviz-Group-6/COSI-116A-Final-Project-Team-6"
-          target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
-      </div>
+      <a class="reference-link" href="references/">View the original course template and sample visualization</a>
     </div>
   </header>
 
@@ -318,6 +315,73 @@
     <section class="content-column project-writeup-section" aria-labelledby="design-process-heading">
       <h2 id="design-process-heading">Design Process</h2>
       <p>We started by creating initial sketches to decide how the different datasets could be visualized together. We chose the US map as the main view, with circles representing data centers and their sizes showing estimated IT power. We also included a year slider to show changes over time, along with state-level comparisons and additional charts for Claude usage and AI model releases.</p>
+
+      <!-- Design sketch carousel: plain HTML + CSS scroll-snap, driven by
+           js/carousel.js (no libraries). Images live in images/design-process/. -->
+      <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Design sketches" tabindex="0">
+        <ul class="carousel__track">
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="1 of 6">
+            <figure>
+              <a href="images/design-process/01-mashequr-data-center-map.png" target="_blank" rel="noopener">
+                <img src="images/design-process/01-mashequr-data-center-map.png" loading="lazy"
+                  alt="Hand-drawn US map of AI data centers, each a colored circle sized by estimated IT power and colored by owner, with an owner color key and a circle-size legend.">
+              </a>
+              <figcaption>Early sketch (Mashequr): AI data centers sized by estimated IT power and colored by owner.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="2 of 6">
+            <figure>
+              <a href="images/design-process/02-grant-claude-usage-sketch.jpg" target="_blank" rel="noopener">
+                <img src="images/design-process/02-grant-claude-usage-sketch.jpg" loading="lazy"
+                  alt="Notebook sketch: a US map of Claude usage per capita that clicks through to a treemap of top uses and a pie chart of use cases, with notes comparing a tilegram to a cartogram.">
+              </a>
+              <figcaption>Early sketch (Grant): Claude usage per capita by state, clicking into a treemap of top uses and a use-case pie chart; we weighed a tilegram against a cartogram.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="3 of 6">
+            <figure>
+              <a href="images/design-process/03-kiya-model-release-sketch.jpg" target="_blank" rel="noopener">
+                <img src="images/design-process/03-kiya-model-release-sketch.jpg" loading="lazy"
+                  alt="Sketch of model releases as dots on one horizontal lane per developer (OpenAI, Google, Alibaba, Anthropic, Microsoft) from 2014 to 2026, with two line charts of releases per year.">
+              </a>
+              <figcaption>Early sketch (Kiya): model releases as one lane per developer, with release-count trends over time.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="4 of 6">
+            <figure>
+              <a href="images/design-process/04-interactive-map-main-zoom.png" target="_blank" rel="noopener">
+                <img src="images/design-process/04-interactive-map-main-zoom.png" loading="lazy"
+                  alt="Design mockup with two views: the main US map with data-center circles, a tooltip, filter toggles, a capacity legend and a 2023-to-today slider; and a zoom view of Richmond, VA showing the distance to the closest data center.">
+              </a>
+              <figcaption>Refined design (Charlize): the main map (zoom, tooltips, year slider, filter toggles) and the city-search zoom view showing the distance to the nearest data center.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="5 of 6">
+            <figure>
+              <a href="images/design-process/05-interactive-map-filter-view.png" target="_blank" rel="noopener">
+                <img src="images/design-process/05-interactive-map-filter-view.png" loading="lazy"
+                  alt="Design mockup of the filter view: states shaded by electricity use as a choropleth beneath the data-center circles, with the electricity filter toggled on.">
+              </a>
+              <figcaption>Refined design (Charlize): filter view, with one state-level choropleth layer at a time under the data-center circles.</figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" aria-roledescription="slide" aria-label="6 of 6">
+            <figure>
+              <a href="images/design-process/06-claude-usage-dashboard.png" target="_blank" rel="noopener">
+                <img src="images/design-process/06-claude-usage-dashboard.png" loading="lazy"
+                  alt="Design mockup of the Claude usage views: a hexagon tilegram of usage per capita, a linked scatter plot, a treemap of chat topics, a list of selected states and a use-case pie chart.">
+              </a>
+              <figcaption>Refined design (Grant): Claude usage tilegram linked to a scatter plot, topic treemap, selected-states list and use-case pie chart.</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <div class="carousel__controls">
+          <button type="button" class="carousel__button" data-carousel-prev aria-label="Previous sketch">&larr; Previous</button>
+          <div class="carousel__dots" role="group" aria-label="Choose a sketch"></div>
+          <span class="carousel__counter" aria-live="polite"></span>
+          <button type="button" class="carousel__button" data-carousel-next aria-label="Next sketch">Next &rarr;</button>
+        </div>
+      </div>
       <p>Throughout the project, we made several changes to improve the visualization. We expanded the data center location coverage from 34 to 77 facilities, adjusted the map controls to avoid overlapping with states, and added tooltips, legends, and interactive features to make the data easier to explore. We also kept the different views connected so users could compare information without having to navigate between separate pages.</p>
     </section>
 
@@ -365,6 +429,7 @@
   <script src="js/details.js"></script>
   <script src="js/treemap.js"></script>
   <script src="js/city-search.js"></script>
+  <script src="js/carousel.js"></script>
   <script src="js/visualization.js"></script>
   
 </body>
