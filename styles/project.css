@@ -323,3 +323,13 @@
 		overflow-x: auto;
 	}
 }
+
+/* Demo video: centered, at most 720px wide, keeps its 16:9 shape. */
+.demo-video {
+	display: block;
+	width: 100%;
+	max-width: 720px;
+	height: auto;
+	margin: 0 auto;
+	background: #000;
+}
